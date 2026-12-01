@@ -143,6 +143,17 @@ function changed() {
 
 // ======================= renderer & scene =======================
 const frame = $('#frame');
+(() => {
+  let ok = false;
+  try { const c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+  if (ok) return;
+  const st = document.getElementById('stage');
+  const d = document.createElement('div');
+  d.style.cssText = 'position:absolute;inset:0;display:grid;place-items:center;padding:24px;z-index:50;background:var(--bg)';
+  d.innerHTML = '<div style="max-width:420px;background:var(--sheet);border-radius:16px;padding:22px 24px;line-height:1.7;box-shadow:0 10px 30px rgba(0,0,0,.12)"><b style="font-size:16px">このブラウザでは3D表示を使えません</b><p style="margin:8px 0 0;font-size:13px">民泊レイアウトラボは WebGL という3D表示の機能を使います。Chrome・Safari・Edge の最新版で開くか、ブラウザの設定で「ハードウェアアクセラレーション」をオンにしてから、もう一度開いてください。</p></div>';
+  st.appendChild(d);
+  throw new Error('WebGL unavailable');
+})();
 const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
