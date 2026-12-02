@@ -1,3 +1,4 @@
+import { SUPPLIES, SUPPLY_CATS, supplyQty, supplyOn, suppliesTotal } from './supplies.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -106,6 +107,7 @@ function emptyProject() {
 function loadProject(p) {
   S = p.state; timeline = p.timeline || [];
   S.items.forEach(i => { i.opt ||= {}; i.elev ||= 0; });
+  S.supplies ||= {};
   undoStack.length = redoStack.length = 0;
   lastSnap = snapshot(); selId = null;
   $('#projName').value = S.name || '';
@@ -430,8 +432,10 @@ function summary(items) {
 
 // ======================= HUD (animated counters) =======================
 const hud = { total: [0, 0], sleeps: [0, 0], count: [0, 0], occ: [0, 0] };
+function guestsOf(sm) { return Math.max(1, sm.sleeps); }
 function renderHUDTargets(items) {
   const s = summary(items);
+  if (s.count > 0) s.total += suppliesTotal(S.supplies, guestsOf(s)).total;
   for (const k in hud) hud[k][1] = s[k];
   const n = rp || ba.t > 0 ? 0 : warnings.size;
   const chip = $('#warnChip');
@@ -1014,12 +1018,14 @@ insp.addEventListener('click', e => {
   if (a === 'resetDims') { const it = getItem(selId), c = byType[it.type] || REAL.find(r => r.id === it.asset); Object.assign(it, { w: c.w, d: c.d, h: c.h }); commit(); }
   if (a === 'room') openRoom();
   if (a === 'copyList') copyList();
+  if (a === 'supplies') openSupplies();
   const row = e.target.closest('tr[data-id]'); if (row) select(row.dataset.id);
 });
 function renderRoomPanel() {
   const area = S.room.w * S.room.d / 1e6;
   const list = S.items.filter(i => !getDef(i).fixture);
   const sm = summary(S.items);
+  const sup = suppliesTotal(S.supplies, guestsOf(sm));
   insp.innerHTML = `
   <div class="isec"><h3>部屋</h3>
     <div class="num" style="font-size:18px;font-weight:600">${mm(S.room.w)} × ${mm(S.room.d)} <small style="font-size:12px;color:var(--mute)">mm</small></div>
@@ -1028,9 +1034,15 @@ function renderRoomPanel() {
   </div>
   <div class="isec"><h3>家具リスト <span class="tag">${list.length}点</span></h3>
     ${list.length ? `<table class="items"><tbody>${list.map(i => `<tr data-id="${esc(i.id)}" class="${warnings.has(i.id) ? 'bad' : ''}"><td>${esc(i.name)}<small>${mm(i.w)}×${mm(i.d)}×${mm(i.h)}</small></td><td>${yen(i.price)}</td></tr>`).join('')}</tbody></table>
-    <div class="tot"><span>合計</span><span class="num">${yen(sm.total)}</span></div>
-    <div class="row"><button class="btn" data-act="copyList">家具リストをコピー</button></div>` : '<p class="empty">左のライブラリから家具を追加してください。</p>'}
+    <div class="tot"><span>家具の小計</span><span class="num">${yen(sm.total)}</span></div>` : '<p class="empty">左のライブラリから家具を追加してください。</p>'}
   </div>
+  <div class="isec"><h3>家電・生活用品・備品 <span class="tag">${sup.count}点</span></h3>
+    <p class="note" style="margin:0 0 8px">タオルや食器などは、就寝定員 ${guestsOf(sm)}人 に合わせて数を計算しています。</p>
+    <div class="tot"><span>備品の小計</span><span class="num">${yen(sup.total)}</span></div>
+    <div class="row"><button class="btn" data-act="supplies">備品リストを開く</button></div>
+  </div>
+  ${list.length ? `<div class="isec"><div class="tot grand"><span>家具・備品の合計</span><span class="num">${yen(sm.total + sup.total)}</span></div>
+    <div class="row"><button class="btn" data-act="copyList">購入リストをコピー</button></div></div>` : ''}
   <div class="isec"><h3>チェック</h3>
     ${warnings.size ? `<ul class="wlist">${[...warnings].map(([id, ms]) => `<li>${esc(getItem(id)?.name || '')}：${esc(ms[0])}</li>`).join('')}</ul>` : '<p class="empty">干渉やはみ出しはありません。</p>'}
     <p class="note" style="margin:8px 0 0">床の占有率は、床に直接置いた家具（ラグを除く）が床面積に占める割合です。</p>
@@ -1039,10 +1051,12 @@ function renderRoomPanel() {
 function listText() {
   const sm = summary(S.items);
   const lines = S.items.filter(i => !getDef(i).fixture).map(i => `・${i.name}（${i.w}×${i.d}×${i.h}mm） ${yen(i.price)}${i.url ? ' ' + i.url : ''}`);
-  return `【使用家具】${S.name}\n${lines.join('\n')}\n合計 ${yen(sm.total)} ／ 就寝定員 ${sm.sleeps}人 ／ 部屋 ${S.room.w}×${S.room.d}mm`;
+  const g = guestsOf(sm), sup = suppliesTotal(S.supplies, g);
+  const sl = SUPPLIES.filter(x => supplyOn(x, S.supplies[x.id])).map(x => { const q = supplyQty(x, g, S.supplies[x.id]); return `・${x.name} ×${q} ${yen(q * x.price)}（目安）`; });
+  return `【使用家具】${S.name}\n${lines.join('\n')}\n家具の小計 ${yen(sm.total)}\n\n【家電・生活用品・備品】\n${sl.join('\n')}\n備品の小計 ${yen(sup.total)}（目安）\n\n合計 ${yen(sm.total + sup.total)} ／ 就寝定員 ${sm.sleeps}人 ／ 部屋 ${S.room.w}×${S.room.d}mm`;
 }
 async function copyList() {
-  try { await navigator.clipboard.writeText(listText()); toast('家具リストをコピーしました'); }
+  try { await navigator.clipboard.writeText(listText()); toast('購入リストをコピーしました'); }
   catch (e) { openIO(); $('#ioText').value = listText(); toast('コピーできなかったので、下の欄から手動でコピーしてください'); }
 }
 
@@ -1068,6 +1082,31 @@ $('#rApply').onclick = () => {
   for (const [i, s] of sides) wallPlace(i, i.x, i.z, s);
   $('#dRoom').close(); commit(); presetCam('over');
 };
+function openSupplies() { renderSupplies(); $('#dSupplies').showModal(); }
+function renderSupplies() {
+  const sm = summary(S.items), g = guestsOf(sm);
+  $('#supGuests').textContent = g;
+  $('#supBody').innerHTML = SUPPLY_CATS.map(cat => {
+    const rows = SUPPLIES.filter(x => x.cat === cat).map(x => {
+      const st = S.supplies[x.id], on = supplyOn(x, st), q = supplyQty(x, g, st);
+      const basis = x.per ? `1人あたり${x.per}` : '';
+      return `<tr class="${on ? '' : 'off'}" data-sid="${x.id}">
+        <td><label class="sck"><input type="checkbox" data-k="on" ${on ? 'checked' : ''}><span>${esc(x.name)}${x.legal ? ' <em class="lg">要確認</em>' : ''}${x.note ? `<small>${esc(x.note)}</small>` : ''}${basis ? `<small>${basis}</small>` : ''}</span></label></td>
+        <td><input class="num sq" type="number" min="0" max="999" step="1" data-k="qty" value="${q}" aria-label="${esc(x.name)}の数量" ${on ? '' : 'disabled'}></td>
+        <td class="num">${yen(x.price)}</td><td class="num">${on ? yen(q * x.price) : '—'}</td></tr>`;
+    }).join('');
+    return `<tbody><tr class="cat"><th colspan="4">${esc(cat)}</th></tr>${rows}</tbody>`;
+  }).join('');
+  $('#supTotal').textContent = yen(suppliesTotal(S.supplies, g).total);
+}
+$('#supBody').addEventListener('change', e => {
+  const tr = e.target.closest('tr[data-sid]'); if (!tr) return;
+  const id = tr.dataset.sid, st = (S.supplies[id] ||= {});
+  if (e.target.dataset.k === 'on') st.on = e.target.checked;
+  if (e.target.dataset.k === 'qty') { const v = Math.round(+e.target.value); st.qty = Number.isFinite(v) ? Math.max(0, Math.min(999, v)) : undefined; }
+  save(); renderSupplies(); renderHUDTargets(S.items); if (!selId) renderInspector();
+});
+$('#supReset').onclick = () => { S.supplies = {}; save(); renderSupplies(); renderHUDTargets(S.items); if (!selId) renderInspector(); toast('備品リストを初期の内容に戻しました'); };
 function openIO() { $('#ioText').value = JSON.stringify({ v: 1, state: S, timeline }); $('#dIO').showModal(); }
 $('#ioCopy').onclick = async () => { try { await navigator.clipboard.writeText($('#ioText').value); toast('JSONをコピーしました'); } catch (e) { $('#ioText').select(); toast('選択した状態にしました。Ctrl+C でコピーしてください'); } };
 function importJSON(text) {
@@ -1089,6 +1128,7 @@ $('#bIO').onclick = openIO;
 $('#bAbout').onclick = () => $('#dAbout').showModal();
 $('#bMore').onclick = e => { e.stopPropagation(); const h = document.querySelector('header'); const on = h.classList.toggle('more'); $('#bMore').setAttribute('aria-expanded', on); };
 document.addEventListener('click', e => { const h = document.querySelector('header'); if (h.classList.contains('more') && !e.target.closest('#bMore') && (!e.target.closest('#hmenu') || e.target.closest('.btn'))) { h.classList.remove('more'); $('#bMore').setAttribute('aria-expanded', false); } }, true);
+if (location.hash === '#about') setTimeout(() => $('#dAbout').showModal(), 300);
 $('#aboutLink').onclick = e => { e.preventDefault(); $('#dAbout').showModal(); };
 $('#bBA').onclick = $('#pBA').onclick = () => { if (rp) closeReplay(); setBA(!(ba.dir > 0 || (ba.t > 0 && ba.dir >= 0))); };
 $('#bReplay').onclick = $('#pReplay').onclick = () => rp ? closeReplay() : openReplay();

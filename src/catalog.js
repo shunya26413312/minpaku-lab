@@ -243,6 +243,27 @@ const B = {
     }
   },
   custom(g, w, d, h, c) { box(g, w, h, d, mat('matte', c.body), 0, 0, 0, .008); },
+  fridge(g, w, d, h, c) {
+    const body = mat('gloss', c.body), dark = mat('matte', '#2a2b2e'), hdl = mat('metal', '#b9bcc0');
+    box(g, w, h - .012, d - .012, body, 0, .012, -.006, .012);
+    box(g, w - .02, .004, .004, dark, 0, h * .64, d / 2 - .01);               // 冷蔵室と冷凍室のすき間
+    box(g, .016, .2, .02, hdl, w / 2 - .045, h * .64 + .06, d / 2);           // 取っ手（上）
+    box(g, .016, .14, .02, hdl, w / 2 - .045, h * .64 - .2, d / 2);           // 取っ手（下）
+    box(g, w - .04, .012, d - .05, dark, 0, 0, -.02);                          // 脚まわり
+  },
+  microwave(g, w, d, h, c) {
+    const body = mat('gloss', c.body), dark = mat('screen', '#000'), ui = mat('matte', '#3a3b3f');
+    box(g, w, h, d, body, 0, 0, 0, .008);
+    box(g, w * .66, h * .72, .004, dark, -w * .13, h * .14, d / 2);            // 扉の窓
+    box(g, w * .2, h * .6, .004, ui, w * .36, h * .2, d / 2);                  // 操作部
+  },
+  washer(g, w, d, h, c) {
+    const body = mat('gloss', c.body), lid = mat('glass', '#9fb3c2'), ui = mat('matte', '#c9ccd1');
+    box(g, w, h - .09, d, body, 0, 0, 0, .012);
+    box(g, w, .09, .12, body, 0, h - .09, -d / 2 + .06, .01);                  // 奥の操作パネル
+    box(g, w - .02, .01, .18, ui, 0, h - .04, -d / 2 + .06);
+    box(g, w * .82, .012, d * .62, lid, 0, h - .09, .05, .006);               // ふた
+  },
 };
 
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -255,7 +276,7 @@ const WOOD = { 'オーク': '#c9a57a', 'ウォルナット': '#6e4c34', 'ホワ�
 const FAB = { 'アイボリー': '#e9e2d4', 'グレージュ': '#b7aa98', 'チャコール': '#4a4a4c', 'セージ': '#8f9c84', 'テラコッタ': '#b86b4b', 'ネイビー': '#2f3e57' };
 const LIN = { 'ホワイト': '#f3f1ec', 'ライトグレー': '#cfcdc8', 'ベージュ': '#d9c9ae', 'ブルーグレー': '#9aa8b3' };
 
-export const CATEGORIES = ['ベッド・寝具', 'ソファ', 'テーブル・チェア', '収納', 'インテリア', '建具'];
+export const CATEGORIES = ['ベッド・寝具', 'ソファ', 'テーブル・チェア', '収納', '家電', 'インテリア', '建具'];
 
 export const CATALOG = [
   { type: 'bed-s', b: 'bed', cat: 'ベッド・寝具', name: 'シングルベッド', w: 980, d: 1960, h: 800, price: 39800, sleeps: 1, opts: { frame: WOOD, bedding: LIN } },
@@ -276,6 +297,9 @@ export const CATALOG = [
   { type: 'wardrobe', b: 'wardrobe', cat: '収納', name: 'ワードローブ', w: 900, d: 580, h: 1800, price: 29800, sleeps: 0, opts: { body: { 'ホワイト': '#ecebe7', 'グレー': '#9c9a96', 'ブラック': '#2a2a2a' } } },
   { type: 'rack', b: 'rack', cat: '収納', name: 'ハンガーラック', w: 900, d: 450, h: 1600, price: 6980, sleeps: 0, opts: { metal: { 'ブラック': '#1f1f1f', 'ホワイト': '#e6e6e6', 'ゴールド': '#b89a5e' } } },
   { type: 'tv50', b: 'tv', cat: 'インテリア', name: 'テレビ 50型', w: 1120, d: 230, h: 710, price: 59800, sleeps: 0, stack: true, opts: {} },
+  { type: 'fridge', b: 'fridge', cat: '家電', name: '冷蔵庫 2ドア 150L前後', w: 480, d: 590, h: 1290, price: 34800, sleeps: 0, opts: { body: { 'ホワイト': '#eeeeec', 'シルバー': '#b8bbbf', 'ブラック': '#242528' } } },
+  { type: 'microwave', b: 'microwave', cat: '家電', name: '電子レンジ', w: 460, d: 340, h: 270, price: 14800, sleeps: 0, stack: true, opts: { body: { 'ホワイト': '#eeeeec', 'シルバー': '#b8bbbf', 'ブラック': '#242528' } } },
+  { type: 'washer', b: 'washer', cat: '家電', name: '洗濯機 縦型 5kg', w: 570, d: 540, h: 890, price: 39800, sleeps: 0, opts: { body: { 'ホワイト': '#eeeeec', 'シルバー': '#b8bbbf', 'ブラック': '#242528' } } },
   { type: 'rug', b: 'rug', cat: 'インテリア', name: 'ラグ 200×140', w: 2000, d: 1400, h: 10, price: 12800, sleeps: 0, flat: true, opts: { pile: { 'オフホワイト': '#e7e1d6', 'グレージュ': '#b3a796', 'チャコール': '#4d4c4a', 'マスタード': '#c49a3d' } } },
   { type: 'plant', b: 'plant', cat: 'インテリア', name: '観葉植物 (大)', w: 450, d: 450, h: 1300, price: 9800, sleeps: 0, stack: true, opts: { pot: { 'ホワイト': '#ecebe7', 'テラコッタ': '#b7694a', 'ブラック': '#2b2b2b' } } },
   { type: 'lamp', b: 'lamp', cat: 'インテリア', name: 'フロアランプ', w: 380, d: 380, h: 1550, price: 11800, sleeps: 0, opts: { metal: { 'ブラック': '#1f1f1f', 'ブラス': '#b08d57' } } },
