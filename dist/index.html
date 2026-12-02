@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>民泊レイアウトラボ｜借りる前に、部屋の答え合わせを。</title>
+<title>民泊レイアウトラボ｜借りる前に、何人泊まれていくらで仕上がるかを3Dで</title>
 <meta name="description" content="民泊を始める人のための部屋づくりシミュレーター。部屋の寸法を入れて家具・家電を置くだけで、就寝人数と、生活用品・備品まで含めた開業費を3Dで確かめられます。IKEA・ニトリの実在商品を実寸でモデル化。無料・登録不要。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="民泊レイアウトラボ">
-<meta property="og:title" content="民泊レイアウトラボ｜借りる前に、部屋の答え合わせを。">
+<meta property="og:title" content="民泊レイアウトラボ｜借りる前に、何人泊まれていくらで仕上がるかを3Dで">
 <meta property="og:description" content="部屋の寸法を入れて家具・家電を置くだけ。就寝人数と、生活用品・備品まで含めた開業費を3Dで確かめられる無料ツール。メーカー向けに3Dモデルの無料制作・掲載も受付中。">
 <meta property="og:url" content="https://minpaku-lab-mu.vercel.app/">
 <meta property="og:image" content="https://minpaku-lab-mu.vercel.app/og.png">
@@ -15,343 +15,318 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f2efe8">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: インテリア誌の特集ページのように、静かで確かな語り口。数字は控えめに、でも正確に。
-   IDEA: 「誌面」。号数・図版番号・キャプション・細い罫線で、部屋づくりを一冊の特集として読ませる。
-   COLOUR/TYPE: 生成りの紙 #f2efe8、墨 #1d1c1a、罫線 #cbc4b6、差し色はオーク #8b5e3c（小見出しと番号だけ）。
-   見出し Shippori Mincho、本文 Zen Kaku Gothic New、欧文の小見出し・図版番号 Cormorant Garamond。
-   参考: IDÉE（英字ラベル＋日本語、番号付きの一覧）、Kinfolk（明朝の大見出し、広い余白、写真下のキャプション）。 */
-:root{
-  --paper:#f2efe8;--paper2:#e9e4d9;--sheet:#faf8f3;--ink:#1d1c1a;--sub:#55524c;--mute:#8a857b;--rule:#cbc4b6;--oak:#8b5e3c;--ver:#b3412a;
-  --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
-  --goth:"Zen Kaku Gothic New","Hiragino Sans",system-ui,sans-serif;
-  --latin:"Cormorant Garamond","Times New Roman",serif;
-}
+/* 参考: RoomSketcher のトップページ（間取り・3Dインテリアのツール）。
+   型として借りたもの: 左見出し＋右画像のヒーロー、薄い帯の信頼バー、「— STEP 1 —」で区切る中央揃えの3ステップ、
+   画像付きの角丸カード、左文章＋右カードの料金の段、薄い帯の掲載例、角丸の帯だけの開閉式Q&A、濃い色の締めとフッター。
+   見出しは明朝（参考元のセリフ体に相当）、本文はゴシック。差し色は深いティール、ボタンはマスタード。 */
+:root{--ink:#1c1d1f;--sub:#4a4d52;--mute:#7a7e85;--line:#dfe7e8;--band:#f3f7f8;--teal:#0f6f78;--teal-d:#0b5a62;--cta:#ffc533;--cta-d:#f0b414;--ver:#c2412b;--r:10px;
+  --serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;--sans:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.95 var(--goth);letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.8 var(--sans);-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
-.narrow{width:min(760px,100% - 48px);margin-inline:auto}
-.lat{font-family:var(--latin);letter-spacing:.06em}
-.cap{font-family:var(--latin);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--oak)}
+p,li,dd{text-wrap:pretty}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
 .num{font-variant-numeric:tabular-nums}
-
-.btn{display:inline-flex;align-items:center;gap:14px;height:54px;padding:0 28px;font:500 14px/1 var(--goth);letter-spacing:.12em;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:background .2s,color .2s}
-.btn:hover{background:transparent;color:var(--ink)}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:var(--paper)}
-.btn .ar{font-family:var(--latin);font-size:20px;line-height:0;transform:translateY(-1px)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;word-break:auto-phrase;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 28px;border-radius:8px;font:700 16px/1 var(--sans);text-decoration:none;border:2px solid var(--cta);background:var(--cta);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--cta-d);border-color:var(--cta-d)}
+.btn.out{background:#fff;border-color:var(--teal);color:var(--teal)}
+.btn.out:hover{background:var(--band)}
+.btn.sm{height:46px;padding:0 20px;font-size:15px}
 .btn:disabled{opacity:.6;cursor:default}
-.link{font-size:13px;letter-spacing:.12em;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.kicker{color:var(--teal);font-weight:500;font-size:16px;letter-spacing:.04em;margin:0 0 6px}
+.kicker b{font-weight:700}
+.center{text-align:center}
+.lead{color:var(--sub);font-size:17px;max-width:680px;margin:0 auto}
 
-.mast{border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px)}
-.mast .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
-.mast .issue{font-family:var(--latin);font-size:13px;letter-spacing:.16em;color:var(--mute)}
-.logo{text-align:center;text-decoration:none;line-height:1.15}
-.logo b{display:block;font:600 21px/1.2 var(--mincho);letter-spacing:.14em}
-.logo span{font-family:var(--latin);font-size:10.5px;letter-spacing:.42em;color:var(--mute);text-transform:uppercase}
-.mast .go{justify-self:end}
-.toc{border-bottom:1px solid var(--rule)}
-.toc .wrap{display:flex;justify-content:center;gap:40px;height:44px;align-items:center;font-size:12.5px;letter-spacing:.1em}
-.toc a{text-decoration:none;color:var(--sub);display:flex;gap:8px;align-items:baseline}
-.toc a i{font-family:var(--latin);font-style:normal;letter-spacing:.16em;font-size:12px;color:var(--mute);text-transform:uppercase}
-.toc a:hover{color:var(--ink)}
-@media (max-width:860px){.toc{display:none}.mast .issue{display:none}.mast .wrap{grid-template-columns:1fr auto;height:64px}.logo{text-align:left}.logo b{font-size:17px}.logo span{font-size:9px;letter-spacing:.3em}}
+/* ヘッダー */
+header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:36px;height:76px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 18px/1.2 var(--serif);letter-spacing:.04em}
+header nav{display:flex;gap:28px;font-weight:500;font-size:15px}
+header nav a{text-decoration:none}
+header nav a:hover{color:var(--teal)}
+header .right{margin-left:auto}
+@media (max-width:900px){header nav{display:none}header.top .wrap{height:64px;gap:12px}.brand{font-size:15px;white-space:nowrap}.brand svg{width:24px;height:24px}header .btn.sm{height:40px;padding:0 14px;font-size:14px;white-space:nowrap}}
 
-.cover{padding:72px 0 0}
-.cover .meta{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:56px}
-.cover .meta span{font-size:12px;letter-spacing:.14em;color:var(--sub)}
-.cover .meta .cap{color:var(--ink);white-space:nowrap}
-h1{font:600 clamp(31px,7vw,96px)/1.24 var(--mincho);letter-spacing:.04em;margin:0}
-h1,h2,h3,h4{word-break:auto-phrase;text-wrap:balance}
-h1 .s{display:block;font-size:max(.36em,17px);letter-spacing:.12em;color:var(--sub);margin-bottom:22px;font-weight:500}
-.cover .lede{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px;align-items:end}
-.cover .lede p{margin:0;font-size:16px;line-height:2.1;color:var(--sub);max-width:520px}
-.cover .acts{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
-.plate{margin-top:64px}
-.plate img{width:100%;aspect-ratio:2000/1018;object-fit:cover;background:var(--paper2)}
-figure{margin:0}
-figcaption{display:flex;gap:16px;align-items:baseline;font-size:12.5px;color:var(--sub);padding-top:12px;line-height:1.7}
-figcaption .lat{font-style:italic;color:var(--ink);font-size:14px;white-space:nowrap}
-@media (max-width:860px){.cover{padding-top:40px}.cover .meta{margin-bottom:32px}.cover .meta span:last-child{display:none}.cover .lede{grid-template-columns:1fr;gap:28px;margin-top:32px}.cover .acts{justify-content:flex-start}.plate{margin-top:40px}.plate img{aspect-ratio:4/3}}
+/* ヒーロー */
+.hero{padding:72px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero .eyebrow{font-family:var(--serif);font-size:17px;margin:0 0 14px}
+.hero h1{font-size:clamp(30px,4.2vw,50px);line-height:1.35;margin:0 0 22px}
+.hero p{color:var(--sub);font-size:17px;margin:0 0 30px;max-width:520px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero .acts small{color:var(--mute);font-size:13px;margin-left:4px}
+.hero figure{margin:0}
+.hero figure img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px}
+@media (max-width:900px){.hero{padding:40px 0 56px}.hero .wrap{grid-template-columns:1fr;gap:32px}.hero figure{order:-1}}
 
-.figures{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule);margin-top:72px}
-.figures div{padding:34px 28px 30px;border-top:1px solid var(--ink)}
-.figures div+div{border-left:1px solid var(--rule)}
-.figures .cap{display:block;margin-bottom:6px}
-.figures b{display:block;font:500 clamp(40px,5vw,64px)/1.1 var(--latin);letter-spacing:.01em}
-.figures b small{font:500 16px var(--mincho);margin-left:4px}
-.figures p{margin:10px 0 0;font-size:13px;color:var(--sub);line-height:1.8}
-@media (max-width:760px){.figures{grid-template-columns:1fr;margin-top:48px}.figures div+div{border-left:0;border-top:1px solid var(--rule)}.figures div{padding:24px 2px}}
+/* 信頼バー */
+.trust{background:var(--band);padding:30px 0}
+.trust ul{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.trust li{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500}
+.trust svg{flex:none;color:var(--teal)}
+.trust b{font-weight:700}
+@media (max-width:900px){.trust ul{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.trust li{font-size:13.5px;align-items:flex-start}}
 
-section{padding:128px 0 0}
-.chap{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:64px}
-.chap .no{font:500 15px var(--latin);letter-spacing:.18em;color:var(--oak);text-transform:uppercase;border-top:1px solid var(--ink);padding-top:14px}
-.chap .no b{display:block;font:500 64px/1 var(--latin);letter-spacing:0;color:var(--ink);margin-top:10px}
-.chap .hd{border-top:1px solid var(--rule);padding-top:14px}
-h2{font:600 clamp(26px,3.6vw,46px)/1.5 var(--mincho);letter-spacing:.05em;margin:6px 0 22px}
-.chap .hd p{margin:0;max-width:640px;color:var(--sub);font-size:15.5px}
-@media (max-width:860px){section{padding-top:88px}.chap{grid-template-columns:1fr;gap:18px;margin-bottom:36px}.chap .no{display:flex;justify-content:space-between;align-items:baseline}.chap .no b{font-size:40px;margin:0}.chap .hd{border-top:0;padding-top:0}}
+/* セクション */
+section{padding:96px 0 0}
+.sec-head{text-align:center;margin-bottom:48px}
+.sec-head h2{font-size:clamp(26px,3vw,36px);line-height:1.5;margin:0 0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card .im{background:var(--band);overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:26px 26px 30px}
+.card .q{color:var(--teal);font-weight:700;font-size:15px;margin:0 0 4px}
+.card h3{font-size:24px;line-height:1.5;margin:0 0 12px}
+.card p{margin:0;color:var(--sub);font-size:15px;line-height:1.8}
+.checks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;font-size:15px;font-weight:500}
+.checks li{display:flex;gap:10px;align-items:baseline}
+.checks li::before{content:"";flex:none;width:12px;height:7px;border-left:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:rotate(-45deg) translateY(-3px)}
+.more{display:inline-block;margin-top:20px;color:var(--teal);font-weight:700;font-size:14px;letter-spacing:.06em;text-decoration:none}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.g2 .im{height:255px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.g3 .im{height:200px}
+.g3 .card h3{font-size:22px}
+.sub-q{text-align:center;font-family:var(--serif);font-size:19px;margin:44px 0 20px}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mini a,.mini div{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;text-decoration:none}
+.mini svg{flex:none;color:var(--teal)}
+.mini small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.mini b{display:block;font:500 18px/1.5 var(--serif)}
+@media (max-width:900px){section{padding-top:72px}.g2,.g3,.mini{grid-template-columns:1fr;gap:20px}.g2 .im,.g3 .im{height:220px}.card h3{font-size:21px}}
 
-.story{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:start;padding:56px 0;border-top:1px solid var(--rule)}
-.story.r{grid-template-columns:5fr 7fr}
-.story.r figure{order:2}
-.story figure img{width:100%;background:var(--paper2)}
-.story .tx{padding-top:8px}
-.story .tx .cap{display:block;margin-bottom:14px}
-.story h3{font:600 clamp(21px,2.4vw,30px)/1.6 var(--mincho);letter-spacing:.05em;margin:0 0 18px;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
-.story p{margin:0 0 18px;color:var(--sub)}
-.story dl{margin:26px 0 0;border-top:1px solid var(--rule)}
-.story dl div{display:grid;grid-template-columns:28px 1fr;padding:12px 0;border-bottom:1px solid var(--rule);font-size:13.5px}
-.story dt{font-family:var(--latin);font-style:italic;color:var(--oak);font-size:15px;line-height:1.6}
-.story dd{margin:0;line-height:1.7}
-.story dd.w{color:var(--ver)}
-@media (max-width:860px){.story,.story.r{grid-template-columns:1fr;gap:24px;padding:36px 0}.story.r figure{order:0}}
+/* 料金 */
+.price .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.price h2{font-size:clamp(26px,3vw,36px);line-height:1.5;margin:0 0 18px}
+.price p{color:var(--sub);margin:0 0 16px;font-size:17px}
+.price .acts{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:28px}
+.inc{background:#fff;border-radius:var(--r);box-shadow:0 6px 30px rgba(15,40,45,.12);padding:26px 32px 14px}
+.inc h3{text-align:center;font-size:21px;margin:0 0 8px}
+.inc ul{list-style:none;margin:0;padding:0}
+.inc li{display:flex;align-items:center;gap:18px;padding:14px 0;border-top:1px solid var(--line);font-size:15.5px}
+.inc li:first-child{border-top:0}
+.inc svg{flex:none;color:var(--teal)}
+@media (max-width:900px){.price .wrap{grid-template-columns:1fr;gap:36px}}
 
-.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);margin:72px 0 0;padding:0}
-.steps li{list-style:none;padding:30px 32px 34px 0}
-.steps li+li{padding-left:32px;border-left:1px solid var(--rule)}
-.steps .lat{font-size:40px;font-style:italic;color:var(--oak);line-height:1}
-.steps h4{font:600 19px/1.6 var(--mincho);letter-spacing:.05em;margin:16px 0 8px}
-.steps p{margin:0;font-size:14px;color:var(--sub)}
-@media (max-width:860px){.steps{grid-template-columns:1fr;margin-top:48px}.steps li,.steps li+li{padding:24px 0;border-left:0}.steps li+li{border-top:1px solid var(--rule)}}
+/* 実在の商品の帯 */
+.band{background:var(--band);margin-top:96px;padding:72px 0}
+.band .wrap{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
+.band h2{font-size:clamp(24px,2.8vw,32px);line-height:1.55;margin:0 0 16px}
+.band p{color:var(--sub);margin:0 0 12px;font-size:15.5px}
+.band .fine{font-size:12px;color:var(--mute);line-height:1.7;margin-top:16px}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.prods figure{margin:0;background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.prods img{aspect-ratio:1;object-fit:cover;width:100%}
+.prods figcaption{padding:10px 12px 12px;font-size:12.5px;line-height:1.5}
+.prods figcaption b{display:block;font-weight:500;font-size:13px}
+.prods figcaption span{color:var(--mute);font-size:11.5px}
+@media (max-width:900px){.band{margin-top:72px;padding:56px 0}.band .wrap{grid-template-columns:1fr;gap:28px}.prods{grid-template-columns:repeat(2,1fr)}}
 
-.index{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:start}
-.index figure{background:var(--sheet);padding:18px;border:1px solid var(--rule)}
-.idx{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
-.idx li{display:grid;grid-template-columns:44px 140px 1fr;gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
-.idx .lat{font-style:italic;color:var(--oak);font-size:16px}
-.idx b{font:600 15px var(--mincho);letter-spacing:.06em}
-.idx span{font-size:13.5px;color:var(--sub);line-height:1.75}
-.fine{font-size:12px;color:var(--mute);line-height:1.8;margin:18px 0 0}
-@media (max-width:860px){.index{grid-template-columns:1fr;gap:36px}.idx li{grid-template-columns:34px 1fr;gap:2px 10px}.idx .lat{grid-row:1 / span 2;grid-column:1}.idx b{grid-column:2;grid-row:1}.idx span{grid-column:2;grid-row:2}}
-
-.cat{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 32px}
-.item img{aspect-ratio:1;width:100%;object-fit:cover;background:var(--paper2)}
-.item .row1{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding:14px 0 8px}
-.item .row1 .lat{font-style:italic;font-size:15px;color:var(--oak)}
-.item .row1 .mk{font-size:11px;letter-spacing:.2em;color:var(--sub)}
-.item h4{font:600 16px/1.6 var(--mincho);letter-spacing:.04em;margin:12px 0 4px}
-.item .sz{font-size:12.5px;color:var(--sub)}
-.item .pr{display:flex;justify-content:space-between;margin-top:8px;font-size:13px}
-.item .pr b{font-weight:500;letter-spacing:.04em}
-.item .pr span{color:var(--mute);font-size:12px}
-@media (max-width:860px){.cat{grid-template-columns:1fr 1fr;gap:40px 16px}.item h4{font-size:14px}.item .sz{font-size:11.5px}}
-
-.makers{background:var(--paper2);margin-top:128px;padding:112px 0 120px;border-top:1px solid var(--ink)}
-.offer{display:inline-flex;gap:10px;align-items:baseline;font-size:12.5px;letter-spacing:.12em;border:1px solid var(--ink);padding:6px 14px;margin-bottom:18px;background:var(--sheet)}
-.offer .lat{font-style:italic;letter-spacing:.06em;font-size:15px;color:var(--oak)}
-.mgrid{display:grid;grid-template-columns:6fr 5fr;gap:72px;align-items:start}
-.pts{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
-.pts li{display:grid;grid-template-columns:52px 1fr;padding:22px 0;border-bottom:1px solid var(--rule)}
-.pts .lat{font-size:30px;font-style:italic;color:var(--oak);line-height:1.1}
-.pts b{display:block;font:600 17px/1.6 var(--mincho);letter-spacing:.05em;margin-bottom:4px}
-.pts span{font-size:14px;color:var(--sub)}
-.flow{display:grid;grid-template-columns:repeat(4,1fr);margin-top:36px;border-top:1px solid var(--rule)}
-.flow div{padding:14px 12px 0 0;font-size:13px;line-height:1.7}
-.flow div+div{padding-left:12px;border-left:1px solid var(--rule)}
-.flow .lat{display:block;font-style:italic;color:var(--oak);font-size:14px;letter-spacing:.08em}
-form{background:var(--sheet);border:1px solid var(--ink);padding:40px 36px 36px}
-form h3{font:600 22px/1.5 var(--mincho);letter-spacing:.05em;margin:0 0 4px}
-form .sub{font-size:13px;color:var(--sub);margin:0 0 26px}
-.fld{display:block;margin-bottom:22px;font-size:13px;letter-spacing:.06em}
-.fld .rq{font-size:11px;color:var(--ver);margin-left:8px;letter-spacing:.1em}
-.fld .hint{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
-.fld input,.fld textarea{display:block;width:100%;margin-top:8px;font:15px/1.7 var(--goth);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 2px;border-radius:0}
-.fld textarea{min-height:84px;resize:vertical;border:1px solid var(--rule);padding:10px 12px;background:#fff}
-.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--oak);box-shadow:0 1px 0 var(--oak)}
+/* メーカー向け */
+.makers .wrap>.split{display:grid;grid-template-columns:6fr 5fr;gap:56px;align-items:start}
+.badge{display:inline-block;background:var(--cta);color:var(--ink);font-weight:700;font-size:13px;border-radius:999px;padding:4px 14px;margin-bottom:14px}
+.makers h2{font-size:clamp(26px,3vw,36px);line-height:1.5;margin:0 0 16px}
+.makers .intro{color:var(--sub);font-size:16.5px;margin:0 0 28px}
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.reasons div{border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.reasons svg{color:var(--teal);margin-bottom:8px}
+.reasons h3{font-size:18px;line-height:1.5;margin:0 0 6px}
+.reasons p{margin:0;font-size:14px;color:var(--sub);line-height:1.75}
+.steps4{display:flex;gap:0;margin-top:24px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:13.5px}
+.steps4 div{flex:1;padding:14px 12px;text-align:center;line-height:1.5}
+.steps4 div+div{border-left:1px solid var(--line)}
+.steps4 b{display:block;color:var(--teal);font-size:12px;letter-spacing:.08em}
+.fine2{font-size:12.5px;color:var(--mute);margin:14px 0 0}
+form{background:var(--band);border-radius:var(--r);padding:32px}
+form h3{font-size:22px;margin:0 0 6px}
+form .sub{margin:0 0 22px;color:var(--sub);font-size:14px}
+.fld{display:block;margin-bottom:16px;font-size:14px;font-weight:700}
+.fld .rq{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;color:#fff;background:var(--ver);border-radius:4px;padding:1px 6px;vertical-align:1px}
+.fld .hint{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}
+.fld input,.fld textarea{display:block;width:100%;margin-top:6px;font:400 16px/1.6 var(--sans);color:var(--ink);background:#fff;border:1px solid #c9d4d6;border-radius:8px;padding:11px 14px}
+.fld textarea{min-height:92px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,111,120,.15)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-form .btn{width:100%;justify-content:center;margin-top:6px}
-.priv{font-size:11.5px;color:var(--mute);margin:0 0 14px}
-.fmsg{display:none;font-size:13.5px;margin-top:16px;padding:12px 14px;border-left:2px solid}
-.fmsg.ok{display:block;border-color:#3d6b4f;background:#eef3ee}
-.fmsg.ng{display:block;border-color:var(--ver);background:#f8ece8}
-@media (max-width:960px){.mgrid{grid-template-columns:1fr;gap:48px}.flow{grid-template-columns:1fr 1fr;row-gap:16px}.flow div:nth-child(3){padding-left:0;border-left:0}}
-@media (max-width:520px){form{padding:28px 20px}.makers{padding:80px 0;margin-top:88px}}
+.priv{font-size:12.5px;color:var(--mute);margin:4px 0 14px}
+form .btn{width:100%}
+.fmsg{display:none;margin-top:14px;font-size:14px;border-radius:8px;padding:12px 14px}
+.fmsg.ok{display:block;background:#e5f3ec;color:#185c3a}
+.fmsg.ng{display:block;background:#fbe9e5;color:#8a2516}
+@media (max-width:960px){.makers .wrap>.split{grid-template-columns:1fr;gap:36px}}
+@media (max-width:560px){.reasons{grid-template-columns:1fr}.steps4{flex-wrap:wrap}.steps4 div{flex:1 1 50%}.steps4 div:nth-child(3){border-left:0}.steps4 div:nth-child(n+3){border-top:1px solid var(--line)}form{padding:22px}}
 
-.qa{border-top:1px solid var(--ink)}
-.qa details{border-bottom:1px solid var(--rule)}
-.qa summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 1fr 24px;align-items:baseline;padding:22px 0;font:600 17px/1.6 var(--mincho);letter-spacing:.04em}
-.qa summary::-webkit-details-marker{display:none}
-.qa summary .lat{font-style:italic;color:var(--oak);font-weight:500;font-size:18px}
-.qa summary::after{content:"+";font:300 24px/1 var(--latin);text-align:right;color:var(--sub)}
-.qa details[open] summary::after{content:"−"}
-.qa p{margin:0 0 24px 44px;color:var(--sub);max-width:640px}
+/* Q&A */
+.faq .list{max-width:680px;margin:0 auto;display:grid;gap:16px}
+.faq details{background:var(--band);border-radius:6px}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;font:500 18px/1.6 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg) translateX(-2px)}
+.faq details p{margin:0;padding:0 20px 20px;color:var(--sub);font-size:15px}
 
-.coda{padding:144px 0 120px;text-align:center}
-.coda h2{font-size:clamp(26px,4vw,52px);margin:16px 0 36px}
-.coda .acts{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
-footer{border-top:1px solid var(--ink);padding:40px 0 56px;font-size:12.5px;color:var(--sub)}
-footer .wrap{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
-footer .logo{text-align:left}
-footer nav{display:flex;gap:28px;flex-wrap:wrap}
-footer nav a{text-decoration:none}
-footer nav a:hover{color:var(--ink)}
-footer .cp{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11.5px;color:var(--mute)}
-@media (max-width:760px){footer .wrap{grid-template-columns:1fr}.coda{padding:100px 0 88px}}
-
-.rv{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+/* 締め・フッター */
+.final{background:var(--ink);color:#fff;margin-top:96px;padding:96px 0 88px;text-align:center}
+.final h2{font-size:clamp(24px,3vw,34px);margin:0 0 14px}
+.final p{color:#d6d8db;margin:0 0 30px}
+.final .btn{border-color:#fff}
+footer{background:var(--ink);color:#d6d8db;padding:0 0 48px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;border-top:1px solid #34363a;padding-top:48px}
+footer h4{font:500 16px var(--serif);color:#fff;margin:0 0 14px;letter-spacing:.04em}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+footer .brand{color:#fff;margin-bottom:12px}
+footer .cp{margin-top:40px;font-size:12px;color:#93969b;line-height:1.8}
+@media (max-width:760px){footer .cols{grid-template-columns:1fr 1fr}.final{margin-top:72px;padding:72px 0 64px}}
 </style>
 </head>
 <body>
 
-<header class="mast" id="top">
+<header class="top">
   <div class="wrap">
-    <span class="issue">No. 01 &nbsp;—&nbsp; Winter 2026</span>
-    <a class="logo" href="/"><b>民泊レイアウトラボ</b><span>Minpaku Layout Lab</span></a>
-    <a class="go link" href="/app">ツールを開く &nbsp;→</a>
+    <a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20H3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 20v-5h10v5" stroke="#0f6f78" stroke-width="1.8"/><path d="M7 15h10" stroke="#0f6f78" stroke-width="1.8" stroke-dasharray="1.5 2"/></svg>民泊レイアウトラボ</a>
+    <nav aria-label="ページ内リンク"><a href="#steps">使い方</a><a href="#price">料金</a><a href="#products">実在の商品</a><a href="#makers">メーカーの方へ</a><a href="#faq">よくある質問</a></nav>
+    <a class="btn sm right" href="/app">ツールを開く</a>
   </div>
 </header>
-<nav class="toc" aria-label="目次">
-  <div class="wrap">
-    <a href="#features"><i>Features</i>できること</a>
-    <a href="#supplies"><i>Supplies</i>家電・備品</a>
-    <a href="#products"><i>Catalogue</i>実在の商品</a>
-    <a href="#makers"><i>For makers</i>メーカーの方へ</a>
-    <a href="#faq"><i>Q&amp;A</i>よくある質問</a>
-  </div>
-</nav>
 
 <main>
-<div class="cover">
+<div class="hero">
   <div class="wrap">
-    <div class="meta"><span class="cap">The room, measured.</span><span>民泊を始める人のための、部屋づくりシミュレーター</span></div>
-    <h1 class="rv"><span class="s">何人泊まれて、いくらで仕上がるか。</span>借りる前に、<br>部屋の答え合わせを。</h1>
-    <div class="lede rv">
-      <p>部屋の寸法を入れて、家具や家電を置くだけ。就寝人数と、タオルや食器などの生活用品・備品まで含めた開業費が、3Dの部屋の上でその場でわかります。無料で、登録もいりません。</p>
-      <div class="acts">
-        <a class="btn" href="/app">ツールを使ってみる <span class="ar">→</span></a>
-        <a class="btn ghost" href="#makers">メーカーの方へ</a>
-      </div>
+    <div>
+      <p class="eyebrow">民泊を始める人のための、部屋づくりシミュレーター</p>
+      <h1>借りる前に、<br>何人泊まれて、<br>いくらで仕上がるか。</h1>
+      <p>部屋の寸法を入れて、家具や家電を置くだけ。就寝人数と、タオルや食器などの生活用品・備品まで含めた開業費が、3Dの部屋の上でその場でわかります。</p>
+      <div class="acts"><a class="btn" href="/app">無料で始める</a><small>登録不要・ブラウザだけで動きます</small></div>
     </div>
-  </div>
-  <figure class="plate wrap rv">
-    <img src="/lp/ed-hero.jpg" width="2000" height="1018" fetchpriority="high" alt="ツールで作った1K 10畳の部屋。2段ベッド、ソファベッド、ローテーブル、シェルフ、テレビが置かれている">
-    <figcaption><span class="lat">Fig. 1</span><span>サンプルの部屋「1K 10畳・4人泊」。2段ベッドとソファベッドで4人が眠れる配置を、掲載写真に近い広角のアングルで書き出したもの。</span></figcaption>
-  </figure>
-  <div class="wrap">
-    <div class="figures">
-      <div class="rv"><span class="cap">Guests</span><b class="num">4<small>人</small></b><p>2段ベッドとソファベッドで、就寝定員4人。</p></div>
-      <div class="rv"><span class="cap">Total</span><b class="num">¥388,408</b><p>家具 ¥230,928 と、生活用品・備品 ¥157,480 の合計。</p></div>
-      <div class="rv"><span class="cap">Floor</span><b class="num">35<small>%</small></b><p>床に置いた家具が、16.2㎡の床に占める割合。</p></div>
-    </div>
+    <figure><img src="/lp/rs-hero.jpg" width="1400" height="875" fetchpriority="high" alt="ツールで作った1K 10畳の部屋。2段ベッド、ソファベッド、ローテーブル、シェルフ、テレビが置かれている"></figure>
   </div>
 </div>
 
-<section id="features">
+<div class="trust">
   <div class="wrap">
-    <div class="chap rv">
-      <div class="no">Chapter<b>01</b></div>
-      <div class="hd"><span class="cap">Features ／ できること</span>
-        <h2>間取り図では見えないことを、<br>実寸の3Dで確かめる。</h2>
-        <p>頭の中で家具を置いてみても、通れない通路や、思ったより入らないベッドには気づきにくいものです。部屋も家具もmm単位の実寸で置くと、借りる前に答えが出ます。</p></div>
-    </div>
-
-    <article class="story rv">
-      <figure><img src="/lp/ed-over.jpg" width="1200" height="946" loading="lazy" alt="上から見た部屋。壁を切り取って家具の配置全体が見える"><figcaption><span class="lat">Fig. 2</span><span>俯瞰で見た同じ部屋。壁を切り取り、家具の配置全体を見渡せる。</span></figcaption></figure>
-      <div class="tx"><span class="cap">i. Measure</span>
-        <h3>部屋も家具も、<br>mm単位で置く</h3>
-        <p>部屋の幅・奥行き・天井高をmmで入力し、家具をドラッグで置いていきます。家具は壁や隣の家具にぴたりと寄り、選んだ家具から壁までの距離がmmで表示されます。</p>
-        <dl><div><dt>a</dt><dd>6畳〜14畳のよくある広さから始められる</dd></div><div><dt>b</dt><dd>3Dと平面図をワンタップで切り替え</dd></div><div><dt>c</dt><dd>冷蔵庫・電子レンジ・洗濯機も実寸で置ける</dd></div></dl>
-      </div>
-    </article>
-
-    <article class="story r rv">
-      <figure><img src="/lp/appliances.jpg" width="869" height="848" loading="lazy" alt="ツールの画面。冷蔵庫を置くと寸法と壁までの距離が表示され、合計金額が更新される"><figcaption><span class="lat">Fig. 3</span><span>冷蔵庫を置いたところ。左上の合計金額と就寝定員が、その場で変わる。</span></figcaption></figure>
-      <div class="tx"><span class="cap">ii. Count</span>
-        <h3>人数と開業費が、<br>置くたびに変わる</h3>
-        <p>就寝人数、家具・備品の合計金額、床の何％が家具で埋まっているか。置く・動かす・消すたびに、画面の数字がすぐに更新されます。</p>
-        <dl><div><dt>a</dt><dd class="w">家具どうしの重なりや、部屋からのはみ出しを知らせる</dd></div><div><dt>b</dt><dd class="w">ドアの開閉にぶつかる配置も見つける</dd></div><div><dt>c</dt><dd>決まったら、家具と備品の購入リストをコピー</dd></div></dl>
-      </div>
-    </article>
-
-    <article class="story rv">
-      <figure><img src="/lp/ed-eye.jpg" width="1200" height="900" loading="lazy" alt="入口に立った目線で見た部屋"><figcaption><span class="lat">Fig. 4</span><span>入口に立ったときの目線。ゲストが最初に目にする景色を先に確かめる。</span></figcaption></figure>
-      <div class="tx"><span class="cap">iii. Picture</span>
-        <h3>掲載写真でどう見えるかまで、<br>先に確かめる</h3>
-        <p>予約サイトの掲載写真に近い広角のアングルや、入口からの目線で部屋を確認できます。気に入った画角は、そのまま画像として書き出せます。</p>
-        <dl><div><dt>a</dt><dd>16:9・縦9:16・正方形などの画角と、焦点距離を選べる</dd></div><div><dt>b</dt><dd>作業の様子のリプレイ、空室とのビフォー/アフター</dd></div></dl>
-      </div>
-    </article>
-
-    <ol class="steps rv">
-      <li><span class="lat">I.</span><h4>部屋のサイズを入れる</h4><p>物件資料の内寸をmmで。わからなければ「6畳」「1K 10畳」などの目安からでも。</p></li>
-      <li><span class="lat">II.</span><h4>家具・家電を選んで置く</h4><p>ベッド、ソファベッド、収納、冷蔵庫などを部屋へ。タオルや食器などの備品は、人数に合わせて自動でリストになります。</p></li>
-      <li><span class="lat">III.</span><h4>人数と開業費を見ながら詰める</h4><p>2段ベッドにしたら？ソファベッドにしたら？泊まれる人数と費用の落としどころを探します。</p></li>
-    </ol>
+    <ul>
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>無料</b>・登録不要</span></li>
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 7v4M21 7v4M7 7v2M11 7v2M15 7v2M19 7v2"/></svg><span>外形の誤差 <b class="num">4mm</b>以内</span></li>
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h16v8H4zM6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3M6 18v2M18 18v2"/></svg><span>IKEA・ニトリの実在商品 <b class="num">6</b>点</span></li>
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>家電・生活用品・備品 <b class="num">28</b>品目</span></li>
+    </ul>
   </div>
-</section>
+</div>
 
-<section id="supplies">
+<section id="steps">
   <div class="wrap">
-    <div class="chap rv">
-      <div class="no">Chapter<b>02</b></div>
-      <div class="hd"><span class="cap">Supplies ／ 家電・生活用品・備品</span>
-        <h2>家具だけでは、<br>部屋は開業できない。</h2>
-        <p>民泊の開業費は、タオル一枚、グラス一個の積み重ねで膨らみます。開業でよく必要になるものを、6つの分類・28品目の目録にしました。数は就寝人数に合わせて自動で計算され、合計金額に加わります。</p></div>
+    <div class="sec-head"><p class="kicker">— <b>STEP 1</b> —</p><h2>部屋のサイズを入れる</h2><p class="lead">物件資料に寸法があっても、まだ「10畳くらい」しかわからなくても、すぐに始められます。</p></div>
+    <div class="g2">
+      <div class="card"><div class="im"><img src="/lp/rs-room.jpg" width="700" height="450" loading="lazy" alt="部屋設定の画面。6畳から14畳LDKまでの広さと、幅・奥行き・天井高の入力欄が並ぶ"></div>
+        <div class="bd"><p class="q">寸法がわかっているなら</p><h3>mm単位で入力する</h3><p>物件資料の内寸を、幅・奥行き・天井高のmmで入れます。床材と壁紙の色も選べます。</p>
+          <ul class="checks"><li>面積と畳数をその場で計算</li><li>床材5色・壁紙6色</li><li>窓・ドア・カーテンも配置できる</li></ul></div></div>
+      <div class="card"><div class="im"><img src="/lp/rs-plan.jpg" width="900" height="797" loading="lazy" alt="平面図の表示。家具の配置と部屋の寸法が見える"></div>
+        <div class="bd"><p class="q">まだ寸法がわからないなら</p><h3>よくある広さから選ぶ</h3><p>6畳、8畳、1K 10畳、12畳、14畳LDK、細長いワンルーム。よくある広さを選べば、すぐに家具を置けます。</p>
+          <ul class="checks"><li>6種類の広さのひな形</li><li>あとから寸法を直しても配置はそのまま</li><li>3Dと平面図をワンタップで切り替え</li></ul></div></div>
     </div>
-    <div class="index">
-      <figure class="rv"><img src="/lp/supplies.jpg" width="780" height="732" loading="lazy" alt="家電・生活用品・備品のリスト。品目ごとの数量・単価・小計が並び、備品の小計157,480円と表示されている"><figcaption><span class="lat">Fig. 5</span><span>4人泊の部屋の備品リスト。チェックを外したり、数を書き換えたりできる。</span></figcaption></figure>
-      <div class="rv">
-        <ul class="idx">
-          <li><span class="lat">i.</span><b>家電</b><span>冷蔵庫・電子レンジ・洗濯機は3Dで配置。ドライヤー、電気ケトル、掃除機、Wi-Fiルーターはリストで</span></li>
-          <li><span class="lat">ii.</span><b>寝具・リネン</b><span>掛け布団・枕、交換用のシーツ・カバー、ベッドパッド</span></li>
-          <li><span class="lat">iii.</span><b>バス・洗面</b><span>バスタオル、フェイスタオル、バスマット、ディスペンサー、ハンガー</span></li>
-          <li><span class="lat">iv.</span><b>キッチン</b><span>食器、カトラリー、グラス・マグ、調理器具</span></li>
-          <li><span class="lat">v.</span><b>消耗品</b><span>開業時の初回分のトイレットペーパー、ゴミ袋、洗剤</span></li>
-          <li><span class="lat">vi.</span><b>運営・安全</b><span>消火器、非常用照明、避難経路図の掲示、救急セット、スマートロック</span></li>
-        </ul>
-        <p class="fine">価格は一般的な価格帯の目安です。消火器や非常用照明などは、消防法や自治体の条例・指導で求められる内容が物件ごとに違います。物件の所在地の消防署・保健所で確認してください。</p>
-      </div>
+    <p class="sub-q">ほかにも、こんな始め方ができます</p>
+    <div class="mini">
+      <a href="/app"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M9 20v-6h6v6"/></svg><span><small>初めて開いたときは</small><b>サンプルの部屋で試す</b></span></a>
+      <a href="/app"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 3 8l9 5 9-5zM3 8v8l9 5 9-5V8"/></svg><span><small>自分の3Dモデルで</small><b>GLBを読み込む</b></span></a>
+      <a href="/app"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/><path d="M12 4h8v8M20 4l-9 9"/></svg><span><small>保存したデータから</small><b>続きを読み込む</b></span></a>
     </div>
   </div>
 </section>
 
-<section id="products">
+<section>
   <div class="wrap">
-    <div class="chap rv">
-      <div class="no">Chapter<b>03</b></div>
-      <div class="hd"><span class="cap">Catalogue ／ 実在の商品</span>
-        <h2>実際に買える商品を、<br>公式の寸法どおりに。</h2>
-        <p>民泊でよく使われている商品を、販売元が公表している寸法と商品写真から1点ずつ3Dモデルにしています。外形の誤差は4mm以内。木目や張地の質感も、実物の大きさで再現しています。</p></div>
+    <div class="sec-head"><p class="kicker">— <b>STEP 2</b> —</p><h2>家具・家電を置く</h2><p class="lead">ドラッグで置くだけ。壁や隣の家具にぴたりと寄り、置くたびに人数と金額が更新されます。</p></div>
+    <div class="g3">
+      <div class="card"><div class="im"><img src="/lp/appliances.jpg" width="869" height="848" loading="lazy" alt="冷蔵庫を置いたところ。冷蔵庫の寸法と壁までの距離が表示されている"></div>
+        <div class="bd"><h3>実寸で置く</h3><p>選んだ家具から壁までの距離がmmで出ます。冷蔵庫・電子レンジ・洗濯機などの家電も、一般的なサイズで置けます。</p></div></div>
+      <div class="card"><div class="im"><img src="/lp/rs-warn.jpg" width="900" height="630" loading="lazy" style="object-position:50% 58%" alt="テーブルがソファと重なり、赤い枠と「干渉 2件」の表示が出ている"></div>
+        <div class="bd"><h3>置けない配置に気づく</h3><p>家具どうしの重なり、部屋からのはみ出し、ドアの開閉にぶつかる配置を、赤い枠と件数で知らせます。</p></div></div>
+      <div class="card"><div class="im"><img src="/lp/supplies.jpg" width="780" height="732" loading="lazy" alt="家電・生活用品・備品のリスト。品目ごとの数量・単価・小計が並ぶ"></div>
+        <div class="bd"><h3>備品まで数える</h3><p>タオル、シーツ、食器、ドライヤー、消火器など28品目。数は就寝人数から自動で計算され、合計金額に加わります。</p></div></div>
     </div>
-    <div class="cat" id="prodGrid"></div>
-    <p class="fine" style="margin-top:40px">価格は各販売サイトの2026年11〜12月時点の税込価格です（ニトリは一覧表示の参考価格）。IKEA、ニトリの名称は各社の商標で、本ツールは各社と提携・関係はありません。</p>
   </div>
 </section>
 
-<div class="makers" id="makers">
+<section>
   <div class="wrap">
-    <div class="chap rv">
-      <div class="no">Chapter<b>04</b></div>
-      <div class="hd"><span class="offer"><span class="lat">Early access</span>先行受付中　制作も掲載も無料</span><br><span class="cap">For makers ／ メーカーの方へ</span>
-        <h2>あなたの商品を、<br>これから民泊を始める人の部屋に。</h2>
-        <p>民泊レイアウトラボに、御社の家具・家電を3Dモデルとして掲載しませんか。開業準備中の人が、借りる部屋の寸法で御社の商品を置き、人数や費用と合わせて検討できるようになります。先行受付の期間は、3Dモデルの制作も掲載も無料です。生活用品・備品のメーカーの方は、備品リストへの掲載をご相談ください。</p></div>
+    <div class="sec-head"><p class="kicker">— <b>STEP 3</b> —</p><h2>人数と費用を確かめて、見せる</h2><p class="lead">決まった部屋は、数字でも写真でも確かめられます。物件の相談やSNSでの発信にもそのまま使えます。</p></div>
+    <div class="g3">
+      <div class="card"><div class="im"><img src="/lp/ed-over.jpg" width="1200" height="946" loading="lazy" alt="壁を切り取って上から見た部屋"></div>
+        <div class="bd"><h3>人数と開業費</h3><p>就寝人数、家具・備品の合計金額、床の何％が家具で埋まっているかを、画面の上でいつでも確認できます。</p></div></div>
+      <div class="card"><div class="im"><img src="/lp/ed-eye.jpg" width="1200" height="900" loading="lazy" alt="入口に立った目線で見た部屋"></div>
+        <div class="bd"><h3>掲載写真のアングル</h3><p>予約サイトの掲載写真に近い広角や、入口からの目線で部屋を確認し、16:9・縦9:16・正方形などで画像に書き出せます。</p></div></div>
+      <div class="card"><div class="im"><img src="/lp/rs-products.jpg" width="900" height="600" loading="lazy" alt="3Dモデルにした実在の家具6点"></div>
+        <div class="bd"><h3>購入リスト</h3><p>使った家具と備品を、金額と商品ページのリンク付きでまとめてコピー。そのまま買い物リストになります。</p></div></div>
     </div>
-    <div class="mgrid">
-      <div class="rv">
-        <ul class="pts">
-          <li><span class="lat">1</span><div><b>公式の寸法どおりに制作</b><span>商品ページの寸法と写真から制作し、外形が公表値と数mm以内で合っていることを確かめてから掲載します。</span></div></li>
-          <li><span class="lat">2</span><div><b>素材の質感まで再現</b><span>木目、張地の織り目、家電の外装やスチールの塗装を、実物の大きさのテクスチャで表現します。</span></div></li>
-          <li><span class="lat">3</span><div><b>開業準備の「検討の場」に並ぶ</b><span>部屋の寸法と一緒に検討されるので、「この部屋に入るか」「何人泊まれるか」という購入前の不安に答えられます。</span></div></li>
-          <li><span class="lat">4</span><div><b>商品ページへのリンク付き</b><span>ツール内の商品情報と購入リストから、御社の商品ページへそのまま移動できます。</span></div></li>
-        </ul>
-        <div class="flow"><div><span class="lat">Step 1</span>商品URLを添えて申し込み</div><div><span class="lat">Step 2</span>内容確認のご連絡</div><div><span class="lat">Step 3</span>3Dモデル制作・ご確認</div><div><span class="lat">Step 4</span>ツールに掲載</div></div>
-        <p class="fine">制作の順番と時期は、お申し込み内容を確認したうえでメールでご連絡します。先行受付（無料）は予告なく終了することがあります。</p>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="wrap">
+    <div>
+      <p class="kicker">— <b>料金</b></p>
+      <h2>無料で、登録もいりません</h2>
+      <p>ブラウザで開けば、すぐに部屋をつくり始められます。メールアドレスの登録も、クレジットカードも不要です。</p>
+      <p>作った部屋は、お使いのブラウザの中に自動で保存されます。</p>
+      <div class="acts"><a class="btn" href="/app">無料で始める</a><a class="btn out" href="#faq">よくある質問を見る</a></div>
+    </div>
+    <div class="inc">
+      <h3>無料でできること</h3>
+      <ul>
+        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10.5 12 4l9 6.5V20H3z"/></svg>部屋のサイズ入力と、6種類の広さのひな形</li>
+        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h16v8H4zM6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/></svg>家具・家電26種と、実在商品6点</li>
+        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>家電・生活用品・備品のリスト（28品目）</li>
+        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>掲載写真のアングルでの画像書き出し</li>
+        <li><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="13" height="10" rx="1.5"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg>パソコン・スマホのブラウザで利用</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="band" id="products">
+  <div class="wrap">
+    <div>
+      <p class="kicker">— <b>実在の商品</b></p>
+      <h2>実際に買える家具を、<br>公式の寸法どおりに3Dで</h2>
+      <p>民泊でよく使われている商品を、販売元が公表している寸法と商品写真から1点ずつモデルにしています。外形の誤差は4mm以内。木目や張地の質感も実物の大きさで再現しています。</p>
+      <p class="fine">価格は各販売サイトの2026年11〜12月時点の税込価格です（ニトリは一覧表示の参考価格）。IKEA、ニトリの名称は各社の商標で、本ツールは各社と提携・関係はありません。</p>
+    </div>
+    <div class="prods" id="prodGrid"></div>
+  </div>
+</div>
+
+<section class="makers" id="makers">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="badge">先行受付中・制作も掲載も無料</span>
+        <p class="kicker">— <b>メーカーの方へ</b></p>
+        <h2>あなたの商品を、<br>これから民泊を始める人の部屋に</h2>
+        <p class="intro">民泊レイアウトラボに、御社の家具・家電を3Dモデルとして掲載しませんか。開業準備中の人が、借りる部屋の寸法で御社の商品を置き、人数や費用と合わせて検討できるようになります。先行受付の期間は、3Dモデルの制作も掲載も無料です。生活用品・備品のメーカーの方は、備品リストへの掲載をご相談ください。</p>
+        <div class="reasons">
+          <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 7v4M21 7v4M7 7v2M11 7v2M15 7v2M19 7v2"/><rect x="4" y="13" width="16" height="7" rx="1.5"/></svg><h3>公式の寸法どおりに制作</h3><p>商品ページの寸法と写真から制作し、外形が公表値と数mm以内で合っていることを確かめてから掲載します。</p></div>
+          <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18c3-2 5-8 8-8s5 6 8 8"/><path d="M4 12c3-2 5-6 8-6s5 4 8 6"/></svg><h3>素材の質感まで再現</h3><p>木目、張地の織り目、家電の外装やスチールの塗装を、実物の大きさのテクスチャで表現します。</p></div>
+          <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 4l9 6.5V20H3z"/><path d="M9 20v-6h6v6"/></svg><h3>購入前の検討の場に並ぶ</h3><p>部屋の寸法と一緒に検討されるので、「この部屋に入るか」「何人泊まれるか」という不安に答えられます。</p></div>
+          <div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><h3>商品ページへのリンク付き</h3><p>ツール内の商品情報と購入リストから、御社の商品ページへそのまま移動できます。</p></div>
+        </div>
+        <div class="steps4"><div><b>STEP 1</b>商品URLを添えて申し込み</div><div><b>STEP 2</b>内容確認のご連絡</div><div><b>STEP 3</b>3Dモデル制作・ご確認</div><div><b>STEP 4</b>ツールに掲載</div></div>
+        <p class="fine2">制作の順番と時期は、お申し込み内容を確認したうえでメールでご連絡します。先行受付（無料）は予告なく終了することがあります。</p>
       </div>
-      <form id="reqForm" class="rv" novalidate>
-        <h3>3Dモデル化のお申し込み</h3>
-        <p class="sub">先行受付の期間は、制作・掲載とも無料です。</p>
+      <form id="reqForm" novalidate>
+        <h3>3Dモデル化を無料で申し込む</h3>
+        <p class="sub">入力は1分ほどで終わります。</p>
         <label class="fld">会社名・ブランド名<span class="rq">必須</span><input name="company" autocomplete="organization" required maxlength="120"></label>
         <label class="fld">ご担当者名<span class="rq">必須</span><input name="name" autocomplete="name" required maxlength="80"></label>
         <label class="fld">メールアドレス<span class="rq">必須</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
@@ -359,65 +334,62 @@ footer .cp{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:16px;di
         <label class="fld">ご要望・ご質問<span class="hint">任意</span><textarea name="note" maxlength="3000"></textarea></label>
         <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <p class="priv">いただいた情報は、このお申し込みへの対応にのみ使います。</p>
-        <button class="btn" type="submit" id="reqBtn"><span id="reqLbl">無料で申し込む</span> <span class="ar">→</span></button>
+        <button class="btn" type="submit" id="reqBtn">無料で申し込む</button>
         <div class="fmsg" id="reqMsg" role="status" aria-live="polite"></div>
       </form>
     </div>
   </div>
-</div>
+</section>
 
-<section id="faq">
-  <div class="narrow">
-    <div class="rv" style="margin-bottom:36px"><span class="cap">Q&amp;A</span><h2 style="margin-bottom:0">よくある質問</h2></div>
-    <div class="qa rv">
-      <details><summary><span class="lat">Q.</span>本当に無料ですか？</summary><p>ツールは無料で、登録もいりません。メーカー向けの3Dモデル制作・掲載も、先行受付の期間は無料です。</p></details>
-      <details><summary><span class="lat">Q.</span>作った部屋はどこに保存されますか？</summary><p>お使いのブラウザの中に自動で保存され、サーバーには送られません。別の端末で続けたいときは、ツールの「保存・読込」からデータを書き出してください。</p></details>
-      <details><summary><span class="lat">Q.</span>スマホでも使えますか？</summary><p>使えます。細かい配置の調整は、画面の広いパソコンのほうが快適です。</p></details>
-      <details><summary><span class="lat">Q.</span>「就寝定員」は、法律上の定員ですか？</summary><p>いいえ、ベッドなどの数から出した目安です。実際に何人泊められるかは、旅館業法・住宅宿泊事業法の基準や自治体の条例、物件の条件で決まります。開業前に、物件の所在地の保健所や自治体の窓口で確認してください。</p></details>
-      <details><summary><span class="lat">Q.</span>家電や備品の価格はどこから来ていますか？</summary><p>実在の商品は、販売元が公表している価格です。それ以外の家具・家電と、生活用品・備品のリストの価格は、一般的な価格帯の目安です。実際に買う商品の価格に書き換えることもできます。</p></details>
-      <details><summary><span class="lat">Q.</span>自分で作った3Dモデルも置けますか？</summary><p>置けます。GLB形式の3Dモデルを読み込むと、寸法を読み取って部屋に配置できます。</p></details>
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker">— <b>よくある質問</b></p><h2>気になることにお答えします</h2></div>
+    <div class="list">
+      <details><summary>本当に無料ですか？</summary><p>ツールは無料で、登録もいりません。メーカー向けの3Dモデル制作・掲載も、先行受付の期間は無料です。</p></details>
+      <details><summary>作った部屋はどこに保存されますか？</summary><p>お使いのブラウザの中に自動で保存され、サーバーには送られません。別の端末で続けたいときは、ツールの「保存・読込」からデータを書き出してください。</p></details>
+      <details><summary>スマホでも使えますか？</summary><p>使えます。細かい配置の調整は、画面の広いパソコンのほうが快適です。</p></details>
+      <details><summary>「就寝定員」は、法律上の定員ですか？</summary><p>いいえ、ベッドなどの数から出した目安です。実際に何人泊められるかは、旅館業法・住宅宿泊事業法の基準や自治体の条例、物件の条件で決まります。開業前に、物件の所在地の保健所や自治体の窓口で確認してください。</p></details>
+      <details><summary>家電や備品の価格はどこから来ていますか？</summary><p>実在の商品は、販売元が公表している価格です。それ以外の家具・家電と、生活用品・備品のリストの価格は、一般的な価格帯の目安です。実際に買う商品の価格に書き換えることもできます。</p></details>
+      <details><summary>自分で作った3Dモデルも置けますか？</summary><p>置けます。GLB形式の3Dモデルを読み込むと、寸法を読み取って部屋に配置できます。</p></details>
     </div>
   </div>
 </section>
 
-<div class="coda rv">
+<div class="final">
   <div class="wrap">
-    <span class="cap">Begin</span>
-    <h2>まずは、借りたい部屋の寸法で<br>置いてみてください。</h2>
-    <div class="acts"><a class="btn" href="/app">ツールを使ってみる <span class="ar">→</span></a></div>
+    <h2>借りたい部屋の寸法で、置いてみてください</h2>
+    <p>部屋のサイズを入れて家具を置くまで、数分で終わります。登録は不要です。</p>
+    <a class="btn" href="/app">無料で始める</a>
   </div>
 </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="/"><b>民泊レイアウトラボ</b><span>Minpaku Layout Lab</span></a>
-    <nav><a href="/app">ツールを開く</a><a href="#makers">メーカーの方へ</a><a href="/app#about">ご利用上の注意</a></nav>
-    <div class="cp"><span>© 2026 民泊レイアウトラボ</span><span class="lat">No. 01 — Winter 2026</span></div>
+    <div class="cols">
+      <div><a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20H3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 20v-5h10v5" stroke="#ffc533" stroke-width="1.8"/></svg>民泊レイアウトラボ</a><p style="margin:0;max-width:320px">民泊を始める人のための、部屋づくりシミュレーター。</p></div>
+      <div><h4>ツール</h4><ul><li><a href="/app">ツールを開く</a></li><li><a href="#steps">使い方</a></li><li><a href="#price">料金</a></li></ul></div>
+      <div><h4>このサイトについて</h4><ul><li><a href="#makers">メーカーの方へ</a></li><li><a href="#faq">よくある質問</a></li><li><a href="/app#about">ご利用上の注意</a></li></ul></div>
+    </div>
+    <p class="cp">© 2026 民泊レイアウトラボ<br>IKEA、ニトリの名称は各社の商標です。本ツールは各社と提携・関係はありません。</p>
   </div>
 </footer>
 
 <script>
 const PRODUCTS = [
-  { mk: 'IKEA', nm: 'LYCKSELE LÖVÅS 2人掛けソファベッド', sz: [1420, 1000, 870], pr: '¥42,990', img: 'p-ikea-lycksele', tag: '2人就寝' },
-  { mk: 'IKEA', nm: 'MYDAL 2段ベッドフレーム パイン材', sz: [2060, 970, 1570], pr: '¥39,990', img: 'p-ikea-mydal-bunk-pine', tag: '2人就寝' },
-  { mk: 'IKEA', nm: 'KALLAX シェルフユニット ホワイト', sz: [765, 390, 1465], pr: '¥9,990', img: 'p-ikea-kallax-2x4-white' },
-  { mk: 'IKEA', nm: 'LACK コーヒーテーブル ホワイト', sz: [900, 550, 450], pr: '¥3,999', img: 'p-ikea-lack-coffee-white' },
-  { mk: 'IKEA', nm: 'MULIG 衣類ラック ブラック', sz: [990, 460, 1520], pr: '¥999', img: 'p-ikea-mulig-rack-black' },
-  { mk: 'ニトリ', nm: 'ダイニングチェア NコレクションC-57', sz: [469, 532, 802], pr: '¥10,000〜', img: 'p-nitori-c57-chair-beech-beige' },
+  { mk: 'IKEA', nm: 'LYCKSELE LÖVÅS ソファベッド', pr: '¥42,990', img: 'p-ikea-lycksele' },
+  { mk: 'IKEA', nm: 'MYDAL 2段ベッド', pr: '¥39,990', img: 'p-ikea-mydal-bunk-pine' },
+  { mk: 'IKEA', nm: 'KALLAX シェルフ', pr: '¥9,990', img: 'p-ikea-kallax-2x4-white' },
+  { mk: 'IKEA', nm: 'LACK コーヒーテーブル', pr: '¥3,999', img: 'p-ikea-lack-coffee-white' },
+  { mk: 'IKEA', nm: 'MULIG 衣類ラック', pr: '¥999', img: 'p-ikea-mulig-rack-black' },
+  { mk: 'ニトリ', nm: 'ダイニングチェア C-57', pr: '¥10,000〜', img: 'p-nitori-c57-chair-beech-beige' },
 ];
-const f = n => n.toLocaleString('ja-JP');
-document.getElementById('prodGrid').innerHTML = PRODUCTS.map((p, i) => `
-  <figure class="item rv"><img src="/lp/${p.img}.jpg" width="600" height="600" loading="lazy" alt="${p.mk} ${p.nm}の3Dモデル">
-  <div class="row1"><span class="lat">No. ${i + 1}</span><span class="mk">${p.mk}</span></div>
-  <h4>${p.nm}</h4><div class="sz num">W${f(p.sz[0])} × D${f(p.sz[1])} × H${f(p.sz[2])} mm</div>
-  <div class="pr"><b class="num">${p.pr}</b><span>${p.tag || ''}</span></div></figure>`).join('');
-
-const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' }) : null;
-document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+document.getElementById('prodGrid').innerHTML = PRODUCTS.map(p => `
+  <figure><img src="/lp/${p.img}.jpg" width="600" height="600" loading="lazy" alt="${p.mk} ${p.nm}の3Dモデル">
+  <figcaption><b>${p.nm}</b><span>${p.mk}・<span class="num">${p.pr}</span></span></figcaption></figure>`).join('');
 
 // 申し込みフォーム
-const form = document.getElementById('reqForm'), msg = document.getElementById('reqMsg'), btn = document.getElementById('reqBtn'), lbl = document.getElementById('reqLbl');
+const form = document.getElementById('reqForm'), msg = document.getElementById('reqMsg'), btn = document.getElementById('reqBtn');
 const openedAt = Date.now();
 const show = (cls, text) => { msg.className = 'fmsg ' + cls; msg.textContent = text; };
 form.addEventListener('submit', async e => {
@@ -428,17 +400,17 @@ form.addEventListener('submit', async e => {
   if (miss.length) { show('ng', miss.map(k => need[k]).join('、') + 'を入力してください。'); form.elements[miss[0]].focus(); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim())) { show('ng', 'メールアドレスの形式を確認してください。'); form.elements.email.focus(); return; }
   if (!/https?:\/\//.test(d.urls)) { show('ng', '商品ページのURLは https:// から始まる形で入力してください。'); form.elements.urls.focus(); return; }
-  btn.disabled = true; lbl.textContent = '送信しています…';
+  btn.disabled = true; btn.textContent = '送信しています…';
   try {
     const r = await fetch('/api/request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, t: openedAt }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.ok) throw new Error(j.error || r.status);
     form.querySelectorAll('input,textarea').forEach(el => el.value = '');
     show('ok', 'お申し込みを受け付けました。内容を確認して、入力いただいたメールアドレスにご連絡します。');
-    lbl.textContent = '送信しました';
+    btn.textContent = '送信しました';
   } catch (err) {
     show('ng', '送信できませんでした。時間をおいて、もう一度お試しください。');
-    btn.disabled = false; lbl.textContent = '無料で申し込む';
+    btn.disabled = false; btn.textContent = '無料で申し込む';
   }
 });
 </script>
