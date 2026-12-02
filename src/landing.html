@@ -20,39 +20,40 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* 参考: RoomSketcher のトップページ（間取り・3Dインテリアのツール）。
    型として借りたもの: 左見出し＋右画像のヒーロー、薄い帯の信頼バー、「— STEP 1 —」で区切る中央揃えの3ステップ、
    画像付きの角丸カード、左文章＋右カードの料金の段、薄い帯の掲載例、角丸の帯だけの開閉式Q&A、濃い色の締めとフッター。
    見出しは明朝（参考元のセリフ体に相当）、本文はゴシック。差し色は深いティール、ボタンはマスタード。 */
-:root{--ink:#1c1d1f;--sub:#4a4d52;--mute:#7a7e85;--line:#dfe7e8;--band:#f3f7f8;--teal:#0f6f78;--teal-d:#0b5a62;--cta:#ffc533;--cta-d:#f0b414;--ver:#c2412b;--r:10px;
-  --serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;--sans:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif}
+:root{--ink:#23221f;--sub:#4b4a46;--mute:#7a7e85;--line:#dfe7e8;--band:#f3f7f8;--teal:#0f6f78;--teal-d:#0b5a62;--cta:#ffc533;--cta-d:#f0b414;--ver:#c2412b;--r:10px;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic Medium","YuGothic",Meiryo,sans-serif;--serif:var(--sans)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.8 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 p,li,dd{text-wrap:pretty}
 .wrap{width:min(1180px,100% - 48px);margin-inline:auto}
 .num{font-variant-numeric:tabular-nums}
-h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.02em;word-break:auto-phrase;text-wrap:balance}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 28px;border-radius:8px;font:700 16px/1 var(--sans);text-decoration:none;border:2px solid var(--cta);background:var(--cta);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+h1,h2,h3{font-family:var(--sans);font-weight:700;letter-spacing:.04em;word-break:auto-phrase;text-wrap:balance}
+h2 em,h1 em{font-style:normal;color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:60px;padding:0 34px;border-radius:999px;font:700 16px/1 var(--sans);text-decoration:none;border:2px solid var(--cta);background:var(--cta);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
 .btn:hover{background:var(--cta-d);border-color:var(--cta-d)}
 .btn.out{background:#fff;border-color:var(--teal);color:var(--teal)}
 .btn.out:hover{background:var(--band)}
-.btn.sm{height:46px;padding:0 20px;font-size:15px}
+.btn.sm{height:46px;padding:0 22px;font-size:15px}
 .btn:disabled{opacity:.6;cursor:default}
-.kicker{color:var(--teal);font-weight:500;font-size:16px;letter-spacing:.04em;margin:0 0 6px}
-.kicker b{font-weight:700}
+.kicker{color:var(--teal);font-weight:700;font-size:15px;letter-spacing:.08em;margin:0 0 8px}
+.kicker b{font-weight:700;color:var(--teal)}
 .center{text-align:center}
 .lead{color:var(--sub);font-size:17px;max-width:680px;margin:0 auto}
 
 /* ヘッダー */
 header.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;gap:36px;height:76px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 18px/1.2 var(--serif);letter-spacing:.04em}
-header nav{display:flex;gap:28px;font-weight:500;font-size:15px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 18px/1.2 var(--sans);letter-spacing:.04em}
+header nav{display:flex;gap:28px;font-weight:700;font-size:15px}
 header nav a{text-decoration:none}
 header nav a:hover{color:var(--teal)}
 header .right{margin-left:auto}
@@ -61,11 +62,13 @@ header .right{margin-left:auto}
 /* ヒーロー */
 .hero{padding:72px 0 80px}
 .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.hero .eyebrow{font-family:var(--serif);font-size:17px;margin:0 0 14px}
-.hero h1{font-size:clamp(30px,4.2vw,50px);line-height:1.35;margin:0 0 22px}
+.hero .eyebrow{display:inline-block;font-weight:700;font-size:15px;color:#fff;background:var(--teal);border-radius:4px;padding:4px 12px;margin:0 0 18px}
+.hero h1{font-size:clamp(32px,4.4vw,54px);font-weight:900;line-height:1.3;letter-spacing:.02em;margin:0 0 22px}
 .hero p{color:var(--sub);font-size:17px;margin:0 0 30px;max-width:520px}
 .hero .acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .hero .acts small{color:var(--mute);font-size:13px;margin-left:4px}
+.cta-wrap{position:relative;display:inline-block;padding-top:14px}
+.cta-wrap .tag{position:absolute;top:0;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--teal);border:2px solid var(--teal);font-weight:700;font-size:12.5px;line-height:1;padding:5px 12px;border-radius:999px;z-index:1}
 .hero figure{margin:0}
 .hero figure img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px}
 @media (max-width:900px){.hero{padding:40px 0 56px}.hero .wrap{grid-template-columns:1fr;gap:32px}.hero figure{order:-1}}
@@ -81,13 +84,13 @@ header .right{margin-left:auto}
 /* セクション */
 section{padding:96px 0 0}
 .sec-head{text-align:center;margin-bottom:48px}
-.sec-head h2{font-size:clamp(26px,3vw,36px);line-height:1.5;margin:0 0 16px}
+.sec-head h2{font-size:clamp(24px,3vw,36px);line-height:1.4;margin:0 0 16px}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
 .card .im{background:var(--band);overflow:hidden}
 .card .im img{width:100%;height:100%;object-fit:cover}
 .card .bd{padding:26px 26px 30px}
 .card .q{color:var(--teal);font-weight:700;font-size:15px;margin:0 0 4px}
-.card h3{font-size:24px;line-height:1.5;margin:0 0 12px}
+.card h3{font-size:22px;line-height:1.45;margin:0 0 12px}
 .card p{margin:0;color:var(--sub);font-size:15px;line-height:1.8}
 .checks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;font-size:15px;font-weight:500}
 .checks li{display:flex;gap:10px;align-items:baseline}
@@ -97,22 +100,22 @@ section{padding:96px 0 0}
 .g2 .im{height:255px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
 .g3 .im{height:200px}
-.g3 .card h3{font-size:22px}
-.sub-q{text-align:center;font-family:var(--serif);font-size:19px;margin:44px 0 20px}
+.g3 .card h3{font-size:20px}
+.sub-q{text-align:center;font-weight:700;font-size:18px;margin:44px 0 20px}
 .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .mini a,.mini div{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;text-decoration:none}
 .mini svg{flex:none;color:var(--teal)}
 .mini small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
-.mini b{display:block;font:500 18px/1.5 var(--serif)}
+.mini b{display:block;font:700 17px/1.5 var(--sans)}
 @media (max-width:900px){section{padding-top:72px}.g2,.g3,.mini{grid-template-columns:1fr;gap:20px}.g2 .im,.g3 .im{height:220px}.card h3{font-size:21px}}
 
 /* 料金 */
 .price .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.price h2{font-size:clamp(26px,3vw,36px);line-height:1.5;margin:0 0 18px}
+.price h2{font-size:clamp(24px,3vw,36px);line-height:1.4;margin:0 0 18px}
 .price p{color:var(--sub);margin:0 0 16px;font-size:17px}
 .price .acts{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:28px}
 .inc{background:#fff;border-radius:var(--r);box-shadow:0 6px 30px rgba(15,40,45,.12);padding:26px 32px 14px}
-.inc h3{text-align:center;font-size:21px;margin:0 0 8px}
+.inc h3{text-align:center;font-size:20px;margin:0 0 8px}
 .inc ul{list-style:none;margin:0;padding:0}
 .inc li{display:flex;align-items:center;gap:18px;padding:14px 0;border-top:1px solid var(--line);font-size:15.5px}
 .inc li:first-child{border-top:0}
@@ -122,7 +125,7 @@ section{padding:96px 0 0}
 /* 実在の商品の帯 */
 .band{background:var(--band);margin-top:96px;padding:72px 0}
 .band .wrap{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
-.band h2{font-size:clamp(24px,2.8vw,32px);line-height:1.55;margin:0 0 16px}
+.band h2{font-size:clamp(23px,2.8vw,32px);line-height:1.45;margin:0 0 16px}
 .band p{color:var(--sub);margin:0 0 12px;font-size:15.5px}
 .band .fine{font-size:12px;color:var(--mute);line-height:1.7;margin-top:16px}
 .prods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -136,7 +139,7 @@ section{padding:96px 0 0}
 /* メーカー向け */
 .makers .wrap>.split{display:grid;grid-template-columns:6fr 5fr;gap:56px;align-items:start}
 .badge{display:inline-block;background:var(--cta);color:var(--ink);font-weight:700;font-size:13px;border-radius:999px;padding:4px 14px;margin-bottom:14px}
-.makers h2{font-size:clamp(26px,3vw,36px);line-height:1.5;margin:0 0 16px}
+.makers h2{font-size:clamp(24px,3vw,36px);line-height:1.4;margin:0 0 16px}
 .makers .intro{color:var(--sub);font-size:16.5px;margin:0 0 28px}
 .reasons{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .reasons div{border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
@@ -169,7 +172,7 @@ form .btn{width:100%}
 /* Q&A */
 .faq .list{max-width:680px;margin:0 auto;display:grid;gap:16px}
 .faq details{background:var(--band);border-radius:6px}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;font:500 18px/1.6 var(--serif)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;font:700 16.5px/1.6 var(--sans)}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
 .faq details[open] summary::after{transform:rotate(-135deg) translateX(-2px)}
@@ -182,7 +185,7 @@ form .btn{width:100%}
 .final .btn{border-color:#fff}
 footer{background:var(--ink);color:#d6d8db;padding:0 0 48px;font-size:14px}
 footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;border-top:1px solid #34363a;padding-top:48px}
-footer h4{font:500 16px var(--serif);color:#fff;margin:0 0 14px;letter-spacing:.04em}
+footer h4{font:700 15px var(--sans);color:#fff;margin:0 0 14px;letter-spacing:.04em}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 footer a{text-decoration:none}
 footer a:hover{color:#fff}
@@ -206,9 +209,9 @@ footer .cp{margin-top:40px;font-size:12px;color:#93969b;line-height:1.8}
   <div class="wrap">
     <div>
       <p class="eyebrow">民泊を始める人のための、部屋づくりシミュレーター</p>
-      <h1>借りる前に、<br>何人泊まれて、<br>いくらで仕上がるか。</h1>
+      <h1>借りる前に、<br><em>何人泊まれて、</em><br><em>いくらで仕上がるか。</em></h1>
       <p>部屋の寸法を入れて、家具や家電を置くだけ。就寝人数と、タオルや食器などの生活用品・備品まで含めた開業費が、3Dの部屋の上でその場でわかります。</p>
-      <div class="acts"><a class="btn" href="/app">無料で始める</a><small>登録不要・ブラウザだけで動きます</small></div>
+      <div class="acts"><span class="cta-wrap"><span class="tag">登録不要！</span><a class="btn" href="/app">無料で始める</a></span><small>ブラウザだけで動きます</small></div>
     </div>
     <figure><img src="/lp/rs-hero.jpg" width="1400" height="875" fetchpriority="high" alt="ツールで作った1K 10畳の部屋。2段ベッド、ソファベッド、ローテーブル、シェルフ、テレビが置かれている"></figure>
   </div>
@@ -277,7 +280,7 @@ footer .cp{margin-top:40px;font-size:12px;color:#93969b;line-height:1.8}
   <div class="wrap">
     <div>
       <p class="kicker">— <b>料金</b></p>
-      <h2>無料で、登録もいりません</h2>
+      <h2><em>無料</em>で、登録もいりません</h2>
       <p>ブラウザで開けば、すぐに部屋をつくり始められます。メールアドレスの登録も、クレジットカードも不要です。</p>
       <p>作った部屋は、お使いのブラウザの中に自動で保存されます。</p>
       <div class="acts"><a class="btn" href="/app">無料で始める</a><a class="btn out" href="#faq">よくある質問を見る</a></div>
@@ -299,7 +302,7 @@ footer .cp{margin-top:40px;font-size:12px;color:#93969b;line-height:1.8}
   <div class="wrap">
     <div>
       <p class="kicker">— <b>実在の商品</b></p>
-      <h2>実際に買える家具を、<br>公式の寸法どおりに3Dで</h2>
+      <h2>実際に買える家具を、<br><em>公式の寸法どおり</em>に3Dで</h2>
       <p>民泊でよく使われている商品を、販売元が公表している寸法と商品写真から1点ずつモデルにしています。外形の誤差は4mm以内。木目や張地の質感も実物の大きさで再現しています。</p>
       <p class="fine">価格は各販売サイトの2026年11〜12月時点の税込価格です（ニトリは一覧表示の参考価格）。IKEA、ニトリの名称は各社の商標で、本ツールは各社と提携・関係はありません。</p>
     </div>
