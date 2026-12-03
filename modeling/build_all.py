@@ -1,0 +1,156 @@
+"""Build the five product models. Blender axes: X = width, -Y = front, Z = up (mm in the helpers).
+
+Run: python3 build_all.py [name ...]
+Dimensions marked SPEC come from the retailer's product page; PHOTO marks a part size
+estimated from product photos (the retailer does not publish it).
+"""
+import sys, os, math, bpy
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lib import *
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, '..', 'dist', 'models')
+BLEND = os.path.join(HERE, 'blend')
+os.makedirs(BLEND, exist_ok=True)
+
+
+def finish(name, spec, slug, tol=3.0):
+    o = join(name)
+    check(o, spec, tol)
+    bpy.ops.wm.save_as_mainfile(filepath=f'{BLEND}/{slug}.blend')
+    export(o, slug, OUT)
+
+
+# ------------------------------------------------------------------ IKEA MYDAL
+def mydal():
+    reset()
+    L, Wd, H = 2060, 970, 1570                     # SPEC 206 x 97 x 157 cm
+    PX, PY = 30, 68                                # PHOTO post section (x along length)
+    RT = 30                                        # PHOTO rail thickness
+    x0 = L / 2 - PX / 2; y0 = Wd / 2 - PY / 2
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            box(f'post{sx}{sy}', PX, PY, H, sx * x0, sy * y0, 0, 'pine', bevel=3, grain='z')
+    inner_x = L - 2 * PX                           # 2000 = mattress length (SPEC 90x200)
+    yr = Wd / 2 - RT / 2
+    UNDER = 210                                    # SPEC floor to underside of bed: 21 cm
+    RAIL = 125                                     # PHOTO rail board height
+    GAP = 910                                      # SPEC space between beds: 91 cm
+    for name, zb in (('low', UNDER), ('up', UNDER + 85 + GAP - 10)):   # SPEC gap: lower base top to upper base underside
+        for sy in (-1, 1):                          # long side rails
+            box(f'rail_{name}{sy}', inner_x, RT, RAIL, 0, sy * yr, zb, 'pine', bevel=2.5, grain='x')
+        for sx in (-1, 1):                          # end rails
+            box(f'end_{name}{sx}', PX - 8, Wd - 2 * PY, RAIL, sx * x0, 0, zb, 'pine', bevel=2.5, grain='y')
+        # ledgers + slatted base (SPEC slatted bed base)
+        zl = zb + 35
+        for sy in (-1, 1):
+            box(f'ledger_{name}{sy}', inner_x, 22, 34, 0, sy * (Wd / 2 - RT - 11), zl, 'pine', bevel=1.5, grain='x')
+        n = 17; pitch = inner_x / n
+        for i in range(n):
+            box(f'slat_{name}{i}', 70, Wd - 2 * RT - 6, 16, -inner_x / 2 + pitch * (i + .5), 0, zl + 34, 'pine', bevel=2, grain='y')
+        top_slat = zl + 50
+        soft_box(f'mattress_{name}', 1990, 900, 150, 0, 0, top_slat, 'mattress', radius=28)  # display only
+        if name == 'up': up_top = top_slat
+    # upper guard: two boards on all sides, front left open for the ladder (PHOTO)
+    LAD_X = L / 2 - PX - 520                       # ladder opening at the foot end, front side
+    for k, zg in enumerate((H - 250, H - 125)):
+        box(f'guard_back{k}', inner_x, 22, 105, 0, Wd / 2 - 11, zg, 'pine', bevel=2, grain='x')
+        box(f'guard_front{k}', inner_x - 520, 22, 105, -260, -Wd / 2 + 11, zg, 'pine', bevel=2, grain='x')
+        for sx in (-1, 1):
+            box(f'guard_end{k}{sx}', PX - 8, Wd - 2 * PY, 105, sx * x0, 0, zg, 'pine', bevel=2, grain='y')
+    # ladder: one stile with two rungs into the corner post (PHOTO), front face
+    yl = -Wd / 2 + 11    # stile sits just proud of the rail face
+    sx_st = LAD_X - 20
+    box('ladder_stile', 56, 28, H - 140, sx_st, yl, 0, 'pine', bevel=3, grain='z')
+    for k, zr in enumerate((520, 870)):           # SPEC: two rungs
+        box(f'rung{k}', (L / 2 - PX) - sx_st - 28, 26, 30, (sx_st + 28 + L / 2 - PX) / 2, yl, zr, 'pine', bevel=4, grain='x')
+    finish('IKEA_MYDAL', (L, Wd, H), 'ikea-mydal-bunk-pine')
+
+
+# ------------------------------------------------------------------ IKEA KALLAX 2x4
+def kallax():
+    reset()
+    W, D, H = 765, 390, 1465                       # SPEC 76.5 x 39 x 146.5 cm (77x147 nominal)
+    T, t = 39, 16                                  # outer frame 39 mm, inner dividers 16 mm (IKEA spec sheet)
+    box('side_l', T, D, H, -W / 2 + T / 2, 0, 0, 'foilwhite', bevel=1.2, grain='z')
+    box('side_r', T, D, H, W / 2 - T / 2, 0, 0, 'foilwhite', bevel=1.2, grain='z')
+    box('top', W - 2 * T, D, T, 0, 0, H - T, 'foilwhite', bevel=1.2, grain='x')
+    box('bottom', W - 2 * T, D, T, 0, 0, 0, 'foilwhite', bevel=1.2, grain='x')
+    cell = (H - 2 * T - 3 * t) / 4
+    box('mid_v', t, D - 2, H - 2 * T, 0, 0, T, 'foilwhite', bevel=.8, grain='z')
+    for i in range(1, 4):
+        z = T + i * cell + (i - 1) * t
+        for sx in (-1, 1):
+            box(f'shelf{i}{sx}', (W - 2 * T - t) / 2, D - 2, t, sx * ((W - 2 * T - t) / 4 + t / 2), 0, z, 'foilwhite', bevel=.8, grain='x')
+    finish('IKEA_KALLAX', (W, D, H), 'ikea-kallax-2x4-white')
+
+
+# ------------------------------------------------------------------ IKEA LACK coffee table
+def lack():
+    reset()
+    W, D, H = 900, 550, 450                        # SPEC 90 x 55 x 45 cm
+    TOP, LEG = 50, 50                              # PHOTO top and leg thickness (honeycomb top)
+    box('top', W, D, TOP, 0, 0, H - TOP, 'foilwhite', bevel=2, grain='x')
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            box(f'leg{sx}{sy}', LEG, LEG, H - TOP, sx * (W / 2 - LEG / 2), sy * (D / 2 - LEG / 2), 0, 'foilwhite', bevel=1.5, grain='z')
+    box('shelf', W - 2 * LEG, D - 2 * LEG + 30, 16, 0, 0, 105, 'foilwhite', bevel=1, grain='x')
+    finish('IKEA_LACK', (W, D, H), 'ikea-lack-coffee-white')
+
+
+# ------------------------------------------------------------------ IKEA MULIG clothes rack
+def mulig():
+    reset()
+    W, D, H = 990, 460, 1520                       # SPEC 99 x 46 x 152 cm
+    R = 10                                         # PHOTO tube Ø20 mm
+    xc = W / 2 - R; zt = H - R; rc = 70            # rounded top corners
+    pts = [(-xc, 0, 118)]
+    pts += [(-xc + rc - rc * math.cos(math.radians(a)), 0, zt - rc + rc * math.sin(math.radians(a))) for a in range(0, 91, 10)]
+    pts += [(xc - rc + rc * math.cos(math.radians(a)), 0, zt - rc + rc * math.sin(math.radians(a))) for a in range(90, -1, -10)]
+    pts += [(xc, 0, 118)]
+    tube('frame', pts, R, 'powderblack', res=4)
+    tube('crossbar', [(-xc, 0, 190), (xc, 0, 190)], R * .8, 'powderblack')
+    yf = D / 2 - 32
+    for sx in (-1, 1):                             # arched foot under each upright
+        arch = [(sx * xc, yf * math.cos(math.radians(a)), R + 4 + 104 * math.sin(math.radians(a)) ** .8) for a in range(0, 181, 10)]
+        tube(f'foot{sx}', arch, R, 'powderblack')
+        for sy in (-1, 1):                          # PP feet / end caps
+            cyl(f'cap{sx}{sy}', 11, 34, sx * xc, sy * (D / 2 - 17), 11, 'plasticblack', axis='y')
+    finish('IKEA_MULIG', (W, D, H), 'ikea-mulig-rack-black', tol=4)
+
+
+# ------------------------------------------------------------------ Nitori dining chair C-57
+def chair():
+    reset()
+    W, D, H, SH = 469, 532, 802, 457               # SPEC W46.9 D53.2 H80.2, seat height 45.7 cm
+    LG = 34                                        # PHOTO leg section
+    xl = W / 2 - LG / 2 - 6
+    yfront = -D / 2 + 22 + LG / 2                  # cushion overhangs the front legs slightly
+    yback = D / 2 - LG / 2
+    for sx in (-1, 1):
+        box(f'fleg{sx}', LG, LG, SH - 60, sx * xl, yfront, 0, 'beech', bevel=3, grain='z')
+        # rear leg/upright: straight below the seat, raked back above it (PHOTO)
+        box(f'rleg{sx}', LG, LG, SH - 60, sx * xl, yback - 22, 0, 'beech', bevel=3, grain='z')
+        up = box(f'rup{sx}', LG, LG, H - (SH - 60), 0, 0, 0, 'beech', bevel=3, grain='z')
+        up.location = (sx * xl * MM, (yback - 22) * MM, (SH - 60) * MM)
+        up.data.transform(Matrix.Rotation(math.radians(-3.0), 4, 'X'))
+        up.rotation_euler = (0, 0, 0)
+        bpy.context.view_layer.update()
+        box(f'stretch{sx}', 20, yback - 22 - yfront, 26, sx * xl, (yback - 22 + yfront) / 2, 150, 'beech', bevel=2, grain='y')
+        box(f'apron_side{sx}', 20, yback - 22 - yfront, 70, sx * (xl - 7), (yback - 22 + yfront) / 2, SH - 60 - 70, 'beech', bevel=2, grain='y')
+    for sy, yy in (('f', yfront), ('b', yback - 22)):
+        box(f'apron_{sy}', 2 * xl - LG, 20, 70, 0, yy, SH - 60 - 70, 'beech', bevel=2, grain='x')
+    soft_box('seat', W, D - 70, 62, 0, -D / 2 + (D - 70) / 2, SH - 62, 'beige', radius=22)
+    # back cushion: gently curved panel between the uprights (PHOTO)
+    bk = soft_box('back', 2 * xl - LG + 8, 46, 210, 0, 0, 0, 'beige', radius=16, segs=4)
+    for v in bk.data.vertices:
+        v.co.y += (v.co.x / ((2 * xl) * MM / 2)) ** 2 * .012
+    bk.location = (0, (yback - 45) * MM, (H - 232) * MM)
+    bk.rotation_euler = (math.radians(-8), 0, 0)
+    bpy.context.view_layer.update()
+    finish('NITORI_C57', (W, D, H), 'nitori-c57-chair-beech-beige', tol=4)
+
+
+BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair}
+for n in (sys.argv[1:] or BUILDS):
+    BUILDS[n]()

@@ -2,3 +2,9 @@ node_modules/
 shots/
 *.blend1
 __pycache__/
+modeling/tex/
+modeling/blend/
+modeling/renders/
+modeling/lycksele/*.png
+modeling/lycksele/*.blend
+modeling/lycksele/*.glb
