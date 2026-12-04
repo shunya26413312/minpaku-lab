@@ -100,6 +100,11 @@ const REAL = [{
   name: 'IKEA GUNDE 折りたたみチェア ブラック', cat: 'テーブル・チェア', unit: 1, w: 410, d: 450, h: 780, price: 2500, sleeps: 0,
   url: 'https://www.ikea.com/jp/ja/p/gunde-folding-chair-black-80217798/',
   info: '亜鉛メッキスチールとポリプロピレン。座面高45cm。展開時の寸法。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
+}, {
+  id: 'real-hisense-tv', file: 'models/hisense-32a4r-tv-black.gltf.json', real: true,
+  name: 'ハイセンス 32A4R 32V型液晶テレビ', cat: '家電', unit: 1, w: 725, d: 183, h: 472, price: 25980, sleeps: 0,
+  url: 'https://www.hisense.co.jp/tv/a4r/d5.php',
+  info: 'スタンド込みの寸法。メーカーはオープン価格。費用はソフマップの展示品掲載価格（税込・送料別）を参考に計上。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 

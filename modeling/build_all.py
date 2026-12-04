@@ -343,6 +343,25 @@ def gunde():
     finish('IKEA_GUNDE', (W, D, H), 'ikea-gunde-folding-black')
 
 
+def hisense_tv():
+    reset()
+    W, D, H = 725, 183, 472  # SPEC 32A4R including stand
+    body_h, body_d = 429, 78  # SPEC without stand
+    # PHOTO screen bezel, faceted rear cover and two angled stand feet.
+    material('screen', color=(.016, .020, .025), roughness=.25, clearcoat=.5)
+    z = H - body_h
+    box('bezel', W, 24, body_h, 0, -34, z, 'powderblack', bevel=2)
+    box('lcd', W - 12, 1, body_h - 19, 0, -46, z + 13, 'screen', bevel=.5)
+    box('rear_cover', W - 92, body_d - 22, 278,
+        0, -22 + (body_d - 22) / 2, z + 22, 'plasticblack', bevel=11, segs=5)
+    for side in (-1, 1):
+        x = side * 270
+        box(f'foot_{side}', 23, D, 8, x, 0, 0, 'plasticblack', bevel=3)
+        tube(f'stand_front_{side}', [(x, -75, 7), (x - side * 16, -27, z + 5)], 7, 'powderblack')
+        tube(f'stand_rear_{side}', [(x, 73, 7), (x - side * 16, -27, z + 5)], 7, 'powderblack')
+    finish('HISENSE_32A4R', (W, D, H), 'hisense-32a4r-tv-black')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva,
           'vevelstad': vevelstad,
@@ -350,6 +369,7 @@ BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair
           'muji_microwave': muji_microwave,
           'iris_washer': iris_washer,
           'lisabo': lisabo,
-          'gunde': gunde}
+          'gunde': gunde,
+          'hisense_tv': hisense_tv}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
