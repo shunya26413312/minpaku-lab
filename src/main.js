@@ -140,6 +140,11 @@ const REAL = [{
   name: 'ニトリ シャイン 7550 折りたたみテーブル ホワイト', cat: 'テーブル・チェア', unit: 1, w: 750, d: 500, h: 315, price: 3990, sleeps: 0,
   url: 'https://item.rakuten.co.jp/nitori/8760844s/',
   info: 'MDF天板とスチール脚。展開時。税込価格はニトリYahoo!店の掲載値。',
+}, {
+  id: 'real-nitori-ryuku', file: 'models/nitori-ryuku-stool-dark-brown.gltf.json', real: true,
+  name: 'ニトリ リューク 木製スツール ダークブラウン', cat: 'テーブル・チェア', unit: 1, w: 440, d: 440, h: 450, price: 4990, sleeps: 0,
+  url: 'https://item.rakuten.co.jp/nitori/8700354s/',
+  info: '積層合板の脚とポリエステル張地。税込価格はニトリYahoo!店の掲載値。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 

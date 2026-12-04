@@ -562,12 +562,54 @@ def nitori_shine():
     finish('NITORI_SHINE', (W, D, H), 'nitori-shine-7550-folding-table-white')
 
 
+def nitori_ryuku():
+    reset()
+    W, D, H = 440, 440, 450  # SPEC dark brown
+    # PHOTO bent laminated-plywood side frames and upholstered seat profile.
+    material('ryuku_fabric', normal='beige_normal', color=(.16, .09, .073),
+             roughness=.9, sheen=.32)
+    material('ryuku_wood', normal='oak_medium_normal', rough_map='oak_medium_rough',
+             color=(.125, .061, .037), normal_strength=.29, clearcoat=.2)
+    TILE['ryuku_fabric'] = TILE['beige']
+    TILE['ryuku_wood'] = TILE['oak_medium']
+    outer = [(-220, 0), (-172, 378), (-163, 416), (-142, 440), (-112, 450),
+             (112, 450), (142, 440), (163, 416), (172, 378), (220, 0)]
+    inner = [(199, 0), (151, 378), (145, 407), (126, 426), (109, 429),
+             (-109, 429), (-126, 426), (-145, 407), (-151, 378), (-199, 0)]
+    for side in (-1, 1):
+        profile = outer + inner
+        count = len(profile)
+        vertices = [(MM * (side * (W / 2 - 15 - 26 * z / H) + across), MM * y, MM * z)
+                    for across in (-15, 15) for y, z in profile]
+        faces = [tuple(reversed(range(count))), tuple(range(count, 2 * count))]
+        for i in range(count):
+            nxt = (i + 1) % count
+            faces.append((i, nxt, nxt + count, i + count))
+        mesh = bpy.data.meshes.new('bent_plywood_profile')
+        mesh.from_pydata(vertices, [], faces)
+        mesh.update()
+        sculpt = bmesh.new()
+        sculpt.from_mesh(mesh)
+        bmesh.ops.recalc_face_normals(sculpt, faces=list(sculpt.faces))
+        sculpt.to_mesh(mesh)
+        sculpt.free()
+        support = bpy.data.objects.new(f'bent_frame_{side}', mesh)
+        bpy.context.scene.collection.objects.link(support)
+        mesh.materials.append(M('ryuku_wood'))
+        uv_grain(support, 'z', TILE['ryuku_wood'], rnd=False)
+    for y in (-1, 1):
+        box(f'apron_{y}', 338, 17, 38, 0, y * 119, 380, 'ryuku_wood', grain='x')
+    soft_box('upholstered_seat', 350, 296, 42, 0, 0, H - 42, 'ryuku_fabric', radius=19)
+    finish('NITORI_RYUKU', (W, D, H), 'nitori-ryuku-stool-dark-brown')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva, 'vevelstad': vevelstad, 'lisabo': lisabo, 'gunde': gunde,
           'muji_microwave': muji_microwave, 'lack_tv': lack_tv, 'nesna': nesna,
           'karmsund': karmsund, 'hisense_tv': hisense_tv, 'iris_fridge': iris_fridge,
           'iris_washer': iris_washer, 'nitori_sofa': nitori_sofa, 'nitori_nnv001': nitori_nnv001,
           'lowya_suratobi': lowya_suratobi,
-          'nitori_shine': nitori_shine}
+          'nitori_shine': nitori_shine,
+          'nitori_ryuku': nitori_ryuku}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
