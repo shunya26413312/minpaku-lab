@@ -537,11 +537,37 @@ def lowya_suratobi():
     finish('LOWYA_SURATOBI', (W, D, H), 'lowya-suratobi-single-shabby-natural')
 
 
+def nitori_shine():
+    reset()
+    W, D, H = 750, 500, 315  # SPEC white 7550
+    # PHOTO rounded glossy top, tapered steel legs and folding mounts.
+    material('shine_white', color=(.87, .87, .85), roughness=.27, clearcoat=.32)
+    box('rounded_top', W, D, 19, 0, 0, H - 19, 'shine_white', bevel=8.5, segs=8)
+    for x in (-1, 1):
+        for y in (-1, 1):
+            width, depth = 38, 17
+            foot_x, foot_y = x * 301, y * 194
+            top_x, top_y = x * 285, y * 177
+            bounds = [(foot_x, foot_y, 19, 13, 0), (top_x, top_y, width, depth, H - 19)]
+            vertices = [(MM * (cx + sx * w / 2), MM * (cy + sy * d / 2), MM * z)
+                        for cx, cy, w, d, z in bounds for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+            mesh = bpy.data.meshes.new('tapered_steel_leg')
+            mesh.from_pydata(vertices, [], [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4),
+                                             (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
+            mesh.update()
+            leg = bpy.data.objects.new(f'leg_{x}_{y}', mesh)
+            bpy.context.scene.collection.objects.link(leg)
+            mesh.materials.append(M('shine_white'))
+            box(f'hinge_{x}_{y}', 49, 37, 6, top_x, top_y, H - 24, 'shine_white', bevel=1.5)
+    finish('NITORI_SHINE', (W, D, H), 'nitori-shine-7550-folding-table-white')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva, 'vevelstad': vevelstad, 'lisabo': lisabo, 'gunde': gunde,
           'muji_microwave': muji_microwave, 'lack_tv': lack_tv, 'nesna': nesna,
           'karmsund': karmsund, 'hisense_tv': hisense_tv, 'iris_fridge': iris_fridge,
           'iris_washer': iris_washer, 'nitori_sofa': nitori_sofa, 'nitori_nnv001': nitori_nnv001,
-          'lowya_suratobi': lowya_suratobi}
+          'lowya_suratobi': lowya_suratobi,
+          'nitori_shine': nitori_shine}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
