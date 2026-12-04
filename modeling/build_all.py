@@ -764,20 +764,44 @@ def lowya_domis():
     finish('LOWYA_DOMIS', (W, D, H), 'lowya-domis-desk-100-shabby-natural')
 
 
+def lowya_branch():
+    reset()
+    W, D, H = 1000, 450, 380  # SPEC light brown/light grey, drawers closed
+    # PHOTO two flush drawers and four tapered natural-wood legs.
+    wood, base_z, apron = 'oak_print', 256, 106
+    box('top', W, D, H - base_z - apron, 0, 0, base_z + apron,
+        wood, bevel=1.4, grain='x')
+    box('drawer_case_bottom', W - 2, D - 2, 16, 0, 0, base_z,
+        wood, bevel=.8, grain='x')
+    for side in (-1, 1):
+        box(f'end_{side}', 18, D - 3, apron, side * (W - 18) / 2,
+            0, base_z, wood, bevel=.8, grain='y')
+        box(f'drawer_{side}', 475, 17, 84, side * 239, -D / 2 + 10,
+            base_z + 14, wood, bevel=1.4, grain='x')
+        for end in (-1, 1):
+            bpy.ops.mesh.primitive_cone_add(
+                vertices=40, radius1=11 * MM, radius2=20 * MM, depth=(base_z + 1) * MM,
+                location=(side * 418 * MM, end * 159 * MM, (base_z + 1) * MM / 2))
+            leg = bpy.context.object
+            leg.name = f'tapered_leg_{side}_{end}'
+            leg.data.materials.append(M('beech'))
+            for face in leg.data.polygons:
+                face.use_smooth = len(face.vertices) == 4
+            uv_grain(leg, 'z', TILE['beech'], rnd=False)
+    box('rear_panel', W - 33, 17, apron, 0, D / 2 - 10, base_z,
+        wood, bevel=.8, grain='x')
+    finish('LOWYA_BRANCH', (W, D, H), 'lowya-branch-living-table-light-brown')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva, 'vevelstad': vevelstad, 'lisabo': lisabo, 'gunde': gunde,
           'muji_microwave': muji_microwave, 'lack_tv': lack_tv, 'nesna': nesna,
           'karmsund': karmsund, 'hisense_tv': hisense_tv, 'iris_fridge': iris_fridge,
           'iris_washer': iris_washer, 'nitori_sofa': nitori_sofa, 'nitori_nnv001': nitori_nnv001,
-          'lowya_suratobi': lowya_suratobi,
-          'nitori_shine': nitori_shine,
-          'nitori_ryuku': nitori_ryuku,
-          'nitori_calabo': nitori_calabo,
-          'nitori_stain_rack': nitori_stain_rack,
-          'nitori_nnv_desk': nitori_nnv_desk,
-          'lowya_ameli': lowya_ameli,
-          'lowya_beglaita': lowya_beglaita,
-          'lowya_quoming': lowya_quoming,
-          'lowya_domis': lowya_domis}
+          'lowya_suratobi': lowya_suratobi, 'nitori_shine': nitori_shine,
+          'nitori_ryuku': nitori_ryuku, 'nitori_calabo': nitori_calabo,
+          'nitori_stain_rack': nitori_stain_rack, 'nitori_nnv_desk': nitori_nnv_desk,
+          'lowya_ameli': lowya_ameli, 'lowya_beglaita': lowya_beglaita,
+          'lowya_quoming': lowya_quoming, 'lowya_domis': lowya_domis, 'lowya_branch': lowya_branch}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()

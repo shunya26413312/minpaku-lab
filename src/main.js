@@ -180,6 +180,11 @@ const REAL = [{
   name: 'LOWYA ドミス ワークデスク 幅100 シャビーナチュラル', cat: 'テーブル・チェア', unit: 1, w: 1000, d: 700, h: 700, price: 13990, sleeps: 0,
   url: 'https://item.rakuten.co.jp/low-ya/f802-g1024-100/',
   info: '幅100cmのデスク単品。背面に電源タップ収納と配線スリット。税込価格はLOWYA公式の掲載値。',
+}, {
+  id: 'real-lowya-branch', file: 'models/lowya-branch-living-table-light-brown.gltf.json', real: true,
+  name: 'LOWYA ブランチ リビングテーブル ライトブラウン／ライトグレー', cat: 'テーブル・チェア', unit: 1, w: 1000, d: 450, h: 380, price: 14900, sleeps: 0,
+  url: 'https://item.rakuten.co.jp/low-ya/vg-newbranch/',
+  info: '天然木脚と引き出し2杯。引き出しを閉じた状態。税込価格はLOWYA公式の掲載値。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 
