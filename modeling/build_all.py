@@ -362,6 +362,20 @@ def hisense_tv():
     finish('HISENSE_32A4R', (W, D, H), 'hisense-32a4r-tv-black')
 
 
+def lack_tv():
+    reset()
+    W, D, H = 900, 360, 450  # SPEC IKEA 106.255.25
+    # PHOTO square legs, lightweight hollow top and inset lower shelf.
+    top, leg, shelf = 48, 50, 17
+    box('top', W, D, top, 0, 0, H - top, 'foilwhite', bevel=2)
+    for x in (-1, 1):
+        for y in (-1, 1):
+            box(f'leg_{x}_{y}', leg, leg, H - top,
+                x * (W - leg) / 2, y * (D - leg) / 2, 0, 'foilwhite', bevel=1.5)
+    box('shelf', W - 2 * leg, D - 8, shelf, 0, 0, 132, 'foilwhite', bevel=1.2)
+    finish('IKEA_LACK_TV', (W, D, H), 'ikea-lack-tv-bench-white')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva,
           'vevelstad': vevelstad,
@@ -370,6 +384,7 @@ BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair
           'iris_washer': iris_washer,
           'lisabo': lisabo,
           'gunde': gunde,
-          'hisense_tv': hisense_tv}
+          'hisense_tv': hisense_tv,
+          'lack_tv': lack_tv}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
