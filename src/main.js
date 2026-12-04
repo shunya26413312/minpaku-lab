@@ -110,6 +110,11 @@ const REAL = [{
   name: 'IKEA LACK テレビ台 ホワイト 90×36', cat: '収納', unit: 1, w: 900, d: 360, h: 450, price: 2499, sleeps: 0,
   url: 'https://www.ikea.com/jp/ja/p/lack-tv-bench-white-10625525/',
   info: 'オープン棚付き。幅90cm、奥行36cm。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
+}, {
+  id: 'real-nesna', file: 'models/ikea-nesna-bedside-bamboo.gltf.json', real: true,
+  name: 'IKEA NESNA サイドテーブル 竹 36×35', cat: 'テーブル・チェア', unit: 1, w: 360, d: 350, h: 450, price: 2499, sleeps: 0,
+  url: 'https://www.ikea.com/jp/ja/p/nesna-bedside-table-bamboo-20247128/',
+  info: '竹のフレームと強化ガラスの天板。下段棚付き。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 

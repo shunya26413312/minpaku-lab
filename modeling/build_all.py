@@ -376,6 +376,28 @@ def lack_tv():
     finish('IKEA_LACK_TV', (W, D, H), 'ikea-lack-tv-bench-white')
 
 
+def nesna():
+    reset()
+    W, D, H = 360, 350, 450  # SPEC
+    # PHOTO square legs, exposed shelf slats and inset tempered glass.
+    post, rim = 24, 30
+    glass = material('clear_glass', color=(.92, .97, .96), roughness=.14)
+    glass.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value = .95
+    for side in (-1, 1):
+        x = side * (W - post) / 2
+        y = side * (D - post) / 2
+        for end in (-1, 1):
+            box(f'leg_{side}_{end}', post, post, H, x, end * (D - post) / 2,
+                0, 'bamboo', bevel=1.4, grain='z')
+        box(f'top_side_{side}', post, D - 2 * post, rim, x, 0, H - rim, 'bamboo', grain='y')
+        box(f'top_end_{side}', W - 2 * post, post, rim, 0, y, H - rim, 'bamboo', grain='x')
+        box(f'shelf_rail_{side}', 23, D - 2 * post, 28, x, 0, 138, 'bamboo', grain='y')
+    for i in range(7):
+        box(f'shelf_slat_{i}', W - post, 22, 13, 0, (i - 3) * 43, 166, 'bamboo', grain='x')
+    box('glass_top', W - 2 * post, D - 2 * post, 5, 0, 0, H - 8, 'clear_glass', bevel=.5)
+    finish('IKEA_NESNA', (W, D, H), 'ikea-nesna-bedside-bamboo')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva,
           'vevelstad': vevelstad,
@@ -385,6 +407,7 @@ BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair
           'lisabo': lisabo,
           'gunde': gunde,
           'hisense_tv': hisense_tv,
-          'lack_tv': lack_tv}
+          'lack_tv': lack_tv,
+          'nesna': nesna}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
