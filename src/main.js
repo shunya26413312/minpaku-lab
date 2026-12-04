@@ -80,6 +80,11 @@ const REAL = [{
   name: 'アイリスプラザ PRC-C092D-W 2ドア冷蔵庫 87L ホワイト', cat: '家電', unit: 1, w: 478, d: 508, h: 850, price: 18800, sleeps: 0,
   url: 'https://www.irisplaza.co.jp/index.php?KB=SHOSAI&SID=7289378&target=shohin',
   info: '耐熱トップ付き。設置時は放熱スペースを別途確保してください。価格は2026年12月4日時点のアイリスプラザ公式サイトの税込価格。',
+}, {
+  id: 'real-muji-microwave', file: 'models/muji-mj-ser18a-microwave-white.gltf.json', real: true,
+  name: '無印良品 MJ-SER18A 電子レンジ 18L', cat: '家電', unit: 1, w: 470, d: 350, h: 285, price: 14900, sleeps: 0,
+  url: 'https://www.muji.com/jp/ja/store/cmdty/detail/4550182114379',
+  info: 'フラット庫内の単機能電子レンジ。放熱に必要な空間は取扱説明書を参照。価格は2026年12月4日時点の無印良品公式サイトの税込価格。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 
