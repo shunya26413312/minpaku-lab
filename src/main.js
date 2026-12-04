@@ -70,6 +70,11 @@ const REAL = [{
   name: 'IKEA TARVA ダブルベッドフレーム パイン材／ルーローイ', cat: 'ベッド・寝具', unit: 1, w: 1480, d: 2090, h: 920, price: 26990, sleeps: 2,
   url: 'https://www.ikea.com/jp/ja/p/tarva-bed-frame-pine-luroey-s79198512/',
   info: '無塗装パイン無垢材と積層合板のすのこ。マットレス140×200cmは別売。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
+}, {
+  id: 'real-vevelstad', file: 'models/ikea-vevelstad-bed-white.gltf.json', real: true,
+  name: 'IKEA VEVELSTAD シングルベッドフレーム ホワイト', cat: 'ベッド・寝具', unit: 1, w: 960, d: 2070, h: 270, price: 9990, sleeps: 1,
+  url: 'https://www.ikea.com/jp/ja/p/vevelstad-bed-frame-white-20518271/',
+  info: '粉体塗装スチールと積層合板のすのこ。マットレス90×200cmは別売。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 
