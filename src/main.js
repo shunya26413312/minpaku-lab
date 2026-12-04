@@ -170,6 +170,11 @@ const REAL = [{
   name: 'LOWYA ベグライタ サイドテーブル シャビーナチュラル', cat: 'テーブル・チェア', unit: 1, w: 350, d: 350, h: 400, price: 6650, sleeps: 0,
   url: 'https://item.rakuten.co.jp/low-ya/b2zjv/',
   info: '可動棚と2口コンセント、背面配線収納。税込価格は確認時のLOWYA公式セール価格。',
+}, {
+  id: 'real-lowya-quoming', file: 'models/lowya-quoming-shelf-white-gold.gltf.json', real: true,
+  name: 'LOWYA クオミング オープンシェルフ 3段 ホワイト×ゴールド', cat: '収納', unit: 1, w: 900, d: 320, h: 900, price: 10990, sleeps: 0,
+  url: 'https://item.rakuten.co.jp/low-ya/hz69c/',
+  info: 'ゴールド色のフレームに3枚の白い棚板。税込価格はLOWYA公式の掲載値。公式サイトは販売開始のお知らせ受付中。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 

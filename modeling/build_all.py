@@ -707,6 +707,39 @@ def lowya_beglaita():
     finish('LOWYA_BEGLAITA', (W, D, H), 'lowya-beglaita-nightstand-shabby-natural')
 
 
+def lowya_quoming():
+    reset()
+    W, D, H = 900, 320, 900  # SPEC 3-tier white/gold
+    # PHOTO capsule shelves, gold uprights, side supports and rear X-brace.
+    material('brushed_gold', color=(.43, .29, .12), roughness=.43, metallic=.68)
+    radius = D / 2
+    profile = arc((W / 2 - radius, 0), radius, -90, 90, n=36)
+    profile += arc((-W / 2 + radius, 0), radius, 90, 270, n=36)
+    count = len(profile)
+    for index, z in enumerate((86, 456, 862)):
+        vertices = [(x * MM, y * MM, pz * MM) for pz in (z, z + 17) for x, y in profile]
+        faces = [tuple(reversed(range(count))), tuple(range(count, 2 * count))]
+        for j in range(count):
+            nxt = (j + 1) % count
+            faces.append((j, nxt, nxt + count, j + count))
+        mesh = bpy.data.meshes.new('white_capsule_shelf')
+        mesh.from_pydata(vertices, [], faces)
+        mesh.update()
+        shelf = bpy.data.objects.new(f'shelf_{index}', mesh)
+        bpy.context.scene.collection.objects.link(shelf)
+        mesh.materials.append(M('foilwhite'))
+        uv_grain(shelf, None, TILE['foilwhite'], rnd=False)
+    for side in (-1, 1):
+        x = side * 264
+        for end in (-1, 1):
+            cyl(f'upright_{side}_{end}', 9, H, x, end * 121, 0, 'brushed_gold', verts=24)
+        for i, z in enumerate((84, 270, 451, 622, 859)):
+            tube(f'crossbar_{side}_{i}', [(x, -121, z), (x, 121, z)],
+                 6.5, 'brushed_gold')
+        tube(f'rear_brace_{side}', [(x, 121, 197), (-x, 121, 751)], 6, 'brushed_gold')
+    finish('LOWYA_QUOMING', (W, D, H), 'lowya-quoming-shelf-white-gold')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva, 'vevelstad': vevelstad, 'lisabo': lisabo, 'gunde': gunde,
           'muji_microwave': muji_microwave, 'lack_tv': lack_tv, 'nesna': nesna,
@@ -719,6 +752,7 @@ BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair
           'nitori_stain_rack': nitori_stain_rack,
           'nitori_nnv_desk': nitori_nnv_desk,
           'lowya_ameli': lowya_ameli,
-          'lowya_beglaita': lowya_beglaita}
+          'lowya_beglaita': lowya_beglaita,
+          'lowya_quoming': lowya_quoming}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
