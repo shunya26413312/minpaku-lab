@@ -398,6 +398,34 @@ def nesna():
     finish('IKEA_NESNA', (W, D, H), 'ikea-nesna-bedside-bamboo')
 
 
+def nitori_sofa():
+    reset()
+    W, D, H, seat_h, leg_h = 1320, 780, 780, 380, 120  # SPEC
+    # PHOTO rounded slim arms, deep back cushion and tapered legs.
+    for side in (-1, 1):
+        for end in (-1, 1):
+            cyl(f'leg_{side}_{end}', 24, leg_h + 4, side * 551, end * 284, 0,
+                'beech', verts=32)
+        soft_box(f'arm_{side}', 125, D, 292, side * (W - 125) / 2, 0, leg_h + 16,
+                 'green_fabric', radius=35)
+    soft_box('base', W - 190, D - 21, 124, 0, 0, leg_h, 'green_fabric', radius=25)
+    soft_box('seat', W - 234, 555, 150, 0, -99, seat_h - 150, 'green_fabric', radius=44)
+    soft_box('back_structure', W - 186, 177, 545, 0, 301.5, leg_h + 4,
+             'green_fabric', radius=47)
+    back = soft_box('back_cushion', W - 214, 231, 424, 0, 246, H - 424,
+                    'green_fabric', radius=50, segs=8)
+    # PHOTO gentle rake of the cushion and four fabric-covered buttons.
+    slope = .19
+    for vertex in back.data.vertices:
+        vertex.co.y += (vertex.co.z - H * MM) * slope
+    uv_grain(back, None, TILE['green_fabric'], rnd=False)
+    tuft_z = 636
+    front_y = 246 - 231 / 2 + (tuft_z - H) * slope
+    for i in range(4):
+        cyl(f'tuft_{i}', 8.5, 4, (i - 1.5) * 220, front_y, tuft_z, 'green_fabric', axis='y')
+    finish('NITORI_N_PACK4', (W, D, H), 'nitori-n-pack4-sofa-green')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva,
           'vevelstad': vevelstad,
@@ -408,6 +436,7 @@ BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair
           'gunde': gunde,
           'hisense_tv': hisense_tv,
           'lack_tv': lack_tv,
-          'nesna': nesna}
+          'nesna': nesna,
+          'nitori_sofa': nitori_sofa}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
