@@ -458,10 +458,48 @@ def nitori_sofa():
     finish('NITORI_N_PACK4', (W, D, H), 'nitori-n-pack4-sofa-green')
 
 
+def nitori_nnv001():
+    reset()
+    W, D, H = 450, 330, 520  # SPEC NNV001 45 MBR
+    # PHOTO softly asymmetric top, tapered underside, and offset pedestal.
+    count = 96
+    vertices = []
+    for z, inset in ((H - 21, .90), (H - 11, .99), (H - 2, 1), (H, .987)):
+        for i in range(count):
+            angle = 2 * math.pi * i / count
+            depth = math.sin(angle)
+            width = math.cos(angle) * (1 + .22 * depth ** 3)
+            vertices.append((W / 2 * width * inset * MM, D / 2 * depth * inset * MM, z * MM))
+    faces = [tuple(reversed(range(count)))]
+    for row in range(3):
+        lower, upper = row * count, (row + 1) * count
+        for i in range(count):
+            following = (i + 1) % count
+            faces.append((lower + i, lower + following, upper + following, upper + i))
+    faces.append(tuple(range(3 * count, 4 * count)))
+    mesh = bpy.data.meshes.new('oak_veneer_top')
+    mesh.from_pydata(vertices, [], faces)
+    mesh.update()
+    top = bpy.data.objects.new('oak_veneer_top', mesh)
+    bpy.context.scene.collection.objects.link(top)
+    mesh.materials.append(M('oak_medium'))
+    uv_grain(top, 'x', TILE['oak_medium'], rnd=False)
+    for face in mesh.polygons:
+        face.use_smooth = len(face.vertices) == 4
+    base = cyl('steel_base', 135, 7, 0, 8, 0, 'powderblack', verts=96)
+    bevel = base.modifiers.new('Rounded steel edge', 'BEVEL')
+    bevel.width, bevel.segments = 1.1 * MM, 3
+    bpy.context.view_layer.objects.active = base
+    bpy.ops.object.modifier_apply(modifier=bevel.name)
+    cyl('offset_steel_post', 18, H - 25, -35, -83, 6, 'powderblack', verts=48)
+    cyl('mounting_plate', 32, 4, -35, -83, H - 24, 'powderblack', verts=48)
+    finish('NITORI_NNV001', (W, D, H), 'nitori-nnv001-side-table-medium-brown')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva, 'vevelstad': vevelstad, 'lisabo': lisabo, 'gunde': gunde,
           'muji_microwave': muji_microwave, 'lack_tv': lack_tv, 'nesna': nesna,
           'karmsund': karmsund, 'hisense_tv': hisense_tv, 'iris_fridge': iris_fridge,
-          'iris_washer': iris_washer, 'nitori_sofa': nitori_sofa}
+          'iris_washer': iris_washer, 'nitori_sofa': nitori_sofa, 'nitori_nnv001': nitori_nnv001}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
