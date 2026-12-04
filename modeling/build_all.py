@@ -644,6 +644,25 @@ def nitori_stain_rack():
     finish('NITORI_STAIN', (W, D, H), 'nitori-n-stain-1880-hanger-brown')
 
 
+def nitori_nnv_desk():
+    reset()
+    W, D, H = 1000, 450, 720  # SPEC NNV001 100 MBR
+    # PHOTO softened wood top and black steel frame with rear and side ties.
+    top, rail = 26, 23
+    box('oak_veneered_top', W, D, top, 0, 0, H - top, 'oak_medium',
+        bevel=7, segs=6, grain='x')
+    for side in (-1, 1):
+        x = side * (W / 2 - 38)
+        for end in (-1, 1):
+            y = end * (D / 2 - 28)
+            box(f'leg_{side}_{end}', rail, rail, H - top, x, y, 0, 'powderblack', bevel=1)
+        box(f'lower_tie_{side}', rail, D - 56, rail, x, 0, 94, 'powderblack', bevel=1)
+        box(f'upper_tie_{side}', rail, D - 56, rail, x, 0, H - top - rail,
+            'powderblack', bevel=1)
+    box('rear_tie', W - 76, rail, rail, 0, D / 2 - 28, 94, 'powderblack', bevel=1)
+    finish('NITORI_NNV_DESK', (W, D, H), 'nitori-nnv001-desk-medium-brown')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva, 'vevelstad': vevelstad, 'lisabo': lisabo, 'gunde': gunde,
           'muji_microwave': muji_microwave, 'lack_tv': lack_tv, 'nesna': nesna,
@@ -653,6 +672,7 @@ BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair
           'nitori_shine': nitori_shine,
           'nitori_ryuku': nitori_ryuku,
           'nitori_calabo': nitori_calabo,
-          'nitori_stain_rack': nitori_stain_rack}
+          'nitori_stain_rack': nitori_stain_rack,
+          'nitori_nnv_desk': nitori_nnv_desk}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
