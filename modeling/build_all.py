@@ -496,10 +496,52 @@ def nitori_nnv001():
     finish('NITORI_NNV001', (W, D, H), 'nitori-nnv001-side-table-medium-brown')
 
 
+def lowya_suratobi():
+    reset()
+    W, D, H = 1200, 2180, 788  # SPEC single frame only
+    mattress_w, mattress_d = 970, 1950  # SPEC compatible mattress maximum
+    # PHOTO six deck boards, recessed base, and shallow headboard cabinet.
+    wood, head_depth, panel = 'oak_print', 210, 20
+    foot_y, back_y = -D / 2, D / 2
+    head_front = back_y - head_depth
+    deck_bottom, deck_t, gap = 147, 23, 15
+    deck = head_front - foot_y
+    board = (deck - 5 * gap) / 6
+    for i in range(6):
+        y = foot_y + board / 2 + i * (board + gap)
+        box(f'deck_board_{i}', W, board, deck_t, 0, y, deck_bottom, wood, grain='x')
+    for x in (-mattress_w / 2 + 45, 0, mattress_w / 2 - 45):
+        box(f'deck_support_{x}', 27, mattress_d - 20, deck_bottom + 1,
+            x, head_front - mattress_d / 2, 0, wood, grain='y')
+    box('foot_lip', W, 11, 13, 0, foot_y + 5.5, deck_bottom + deck_t - 1, wood,
+        bevel=1, grain='x')
+    shelf_z, door_height = 548, 203
+    for side in (-1, 1):
+        box(f'head_side_{side}', panel, head_depth, H, side * (W - panel) / 2,
+            back_y - head_depth / 2, 0, wood, grain='z')
+    box('head_cap', W - 2 * panel, head_depth, panel,
+        0, back_y - head_depth / 2, H - panel, wood, grain='x')
+    box('head_front', W - 2 * panel, panel, shelf_z,
+        0, head_front + panel / 2, 0, wood, grain='x')
+    box('head_rear', W - 2 * panel, 15, H - shelf_z - panel,
+        0, back_y - 7.5, shelf_z, wood, grain='x')
+    box('shelf_floor', W - 2 * panel, head_depth - 10, 18,
+        0, back_y - head_depth / 2 - 4, shelf_z, wood, grain='x')
+    # PHOTO two sliding display panels resting on offset tracks.
+    for index, x in enumerate((-397, 398)):
+        y = head_front + 18 + index * 14
+        box(f'display_panel_{index}', 343, 12, door_height, x, y, shelf_z + 19, wood, grain='x')
+        box(f'display_ledge_{index}', 343, 22, 31, x, y - 10, shelf_z + 20, wood, grain='x')
+    box('outlet_plate', 101, 31, 2, 204, head_front + 96,
+        shelf_z + 18, 'plasticblack', bevel=1)
+    finish('LOWYA_SURATOBI', (W, D, H), 'lowya-suratobi-single-shabby-natural')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva, 'vevelstad': vevelstad, 'lisabo': lisabo, 'gunde': gunde,
           'muji_microwave': muji_microwave, 'lack_tv': lack_tv, 'nesna': nesna,
           'karmsund': karmsund, 'hisense_tv': hisense_tv, 'iris_fridge': iris_fridge,
-          'iris_washer': iris_washer, 'nitori_sofa': nitori_sofa, 'nitori_nnv001': nitori_nnv001}
+          'iris_washer': iris_washer, 'nitori_sofa': nitori_sofa, 'nitori_nnv001': nitori_nnv001,
+          'lowya_suratobi': lowya_suratobi}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()

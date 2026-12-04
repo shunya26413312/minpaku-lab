@@ -130,6 +130,11 @@ const REAL = [{
   name: 'ニトリ NNV001 45 MBR サイドテーブル', cat: 'テーブル・チェア', unit: 1, w: 450, d: 330, h: 520, price: 9990, sleeps: 0,
   url: 'https://item.rakuten.co.jp/nitori/2110300108028s/',
   info: 'ミドルブラウンのオーク突板天板にブラックのスチール脚。価格は2026年12月5日時点のニトリ公式サイトの税込価格。',
+}, {
+  id: 'real-lowya-suratobi', file: 'models/lowya-suratobi-single-shabby-natural.gltf.json', real: true,
+  name: 'LOWYA スラトビ 収納付きシングルベッド シャビーナチュラル', cat: 'ベッド・寝具', unit: 1, w: 1200, d: 2180, h: 788, price: 34990, sleeps: 1,
+  url: 'https://item.rakuten.co.jp/low-ya/f41fh/',
+  info: 'プリント紙化粧繊維板。スライド扉と2口コンセント付きの宮棚。マットレス97×195cm以内（別売）。価格は2026年12月5日時点のLOWYA公式サイトのフレーム単品の税込価格。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 
