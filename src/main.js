@@ -125,6 +125,11 @@ const REAL = [{
   name: 'IKEA KARMSUND スタンドミラー ブラック', cat: 'インテリア', unit: 1, w: 400, d: 450, h: 1670, price: 9990, sleeps: 0,
   url: 'https://www.ikea.com/jp/ja/p/karmsund-standing-mirror-black-60294981/',
   info: 'スチールフレームとガラス。自立スタンドを開いた状態。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
+}, {
+  id: 'real-nitori-nnv001', file: 'models/nitori-nnv001-side-table-medium-brown.gltf.json', real: true,
+  name: 'ニトリ NNV001 45 MBR サイドテーブル', cat: 'テーブル・チェア', unit: 1, w: 450, d: 330, h: 520, price: 9990, sleeps: 0,
+  url: 'https://item.rakuten.co.jp/nitori/2110300108028s/',
+  info: 'ミドルブラウンのオーク突板天板にブラックのスチール脚。価格は2026年12月5日時点のニトリ公式サイトの税込価格。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 
