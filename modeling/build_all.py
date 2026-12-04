@@ -217,69 +217,6 @@ def vevelstad():
     finish('IKEA_VEVELSTAD', (W, D, H), 'ikea-vevelstad-bed-white')
 
 
-def iris_fridge():
-    reset()
-    W, D, H = 478, 508, 850  # SPEC PRC-C092D-W
-    # PHOTO door proportions, recessed grips, cabinet seams and hinge caps.
-    material('fridge_white', color=(.86, .85, .81), roughness=.28, clearcoat=.25)
-    material('fridge_trim', color=(.49, .51, .51), roughness=.52)
-    door_d, divider = 46, 565
-    box('cabinet', W, D - door_d, H - 18, 0, door_d / 2, 18, 'fridge_white', bevel=11, segs=5)
-    for name, low, high in (('refrigerator', 20, divider - 2), ('freezer', divider + 2, H - 2)):
-        box(name, W - 3, door_d - 1, high - low, 0, -D / 2 + door_d / 2 - .5,
-            low, 'fridge_white', bevel=8, segs=5)
-    for name, z in (('lower_grip', divider - 22), ('upper_grip', divider + 6)):
-        box(name, 157, 2, 16, -118, -D / 2 + 1, z, 'fridge_trim', bevel=.9)
-    for x in (-181, 181):
-        for y in (-183, 184):
-            cyl(f'foot_{x}_{y}', 19, 20, x, y, 0, 'plasticblack')
-    finish('IRIS_PRC_C092D_W', (W, D, H), 'iris-prc-c092d-fridge-white')
-
-
-def muji_microwave():
-    reset()
-    W, D, H = 470, 350, 285  # SPEC MJ-SER18A instructions
-    # PHOTO white painted case, dark window, push buttons and rectangular release.
-    material('painted_white', color=(.85, .84, .80), roughness=.34)
-    material('dark_window', color=(.026, .027, .028), roughness=.22, clearcoat=.6)
-    box('steel_case', W, D - 30, H - 12, 0, 15, 12, 'painted_white', bevel=5, segs=4)
-    box('door', 337, 26, H - 17, -64, -D / 2 + 13, 14, 'painted_white', bevel=4, segs=4)
-    box('window', 298, 2, 195, -64, -D / 2 + 1, 55, 'dark_window', bevel=.7)
-    box('control_panel', 124, 25, H - 17, 172, -D / 2 + 12.5, 14, 'painted_white', bevel=4)
-    box('display', 76, 1, 25, 172, -D / 2 + .5, 227, 'dark_window', bevel=.4)
-    for row in range(4):
-        for side in (-1, 1):
-            box(f'button_{row}_{side}', 37, 2, 14, 172 + side * 22,
-                -D / 2 + 1, 194 - 28 * row, 'foilwhite', bevel=.6)
-    box('door_release', 82, 2, 23, 172, -D / 2 + 1, 31, 'foilwhite', bevel=.7)
-    for x in (-186, 186):
-        for y in (-118, 121):
-            cyl(f'foot_{x}_{y}', 16, 13, x, y, 0, 'plasticblack')
-    finish('MUJI_MJ_SER18A', (W, D, H), 'muji-mj-ser18a-microwave-white')
-
-
-def iris_washer():
-    reset()
-    W, D, H = 500, 535, 845  # SPEC body excluding hoses
-    foot_height = 20  # SPEC manual outline drawing
-    # PHOTO top-loading lid, front control strip, panel divisions and body radii.
-    material('washer_white', color=(.85, .84, .82), roughness=.33)
-    material('washer_panel', color=(.94, .93, .90), roughness=.39)
-    box('body', W - 6, D - 6, H - foot_height - 45, 0, 0, foot_height,
-        'washer_white', bevel=19, segs=6)
-    box('top_rim', W, D, 43, 0, 0, H - 47, 'washer_panel', bevel=16, segs=5)
-    box('lid_gap', 442, 391, 3, 0, 27, H - 5, 'powderblack', bevel=1.4)
-    box('lid', 438, 387, 4, 0, 27, H - 4, 'washer_white', bevel=1.4)
-    box('lid_pull', 107, 17, 1, 0, -147, H - .5, 'powderblack', bevel=.4)
-    box('display', 82, 19, 1, 11, -209, H - 1, 'plasticblack', bevel=.45)
-    for x in (-181, -138, -93, 106, 155, 194):
-        cyl(f'control_{x}', 8.5, 3, x, -208, H - 4, 'washer_white')
-    for x in (-206, 206):
-        for y in (-213, 213):
-            cyl(f'foot_{x}_{y}', 24, foot_height + 1, x, y, 0, 'plasticblack')
-    finish('IRIS_ITW_50B01_W', (W, D, H), 'iris-itw-50b01-washer-white')
-
-
 def lisabo():
     reset()
     W, D, H = 1050, 1050, 740  # SPEC round tabletop
@@ -343,23 +280,26 @@ def gunde():
     finish('IKEA_GUNDE', (W, D, H), 'ikea-gunde-folding-black')
 
 
-def hisense_tv():
+def muji_microwave():
     reset()
-    W, D, H = 725, 183, 472  # SPEC 32A4R including stand
-    body_h, body_d = 429, 78  # SPEC without stand
-    # PHOTO screen bezel, faceted rear cover and two angled stand feet.
-    material('screen', color=(.016, .020, .025), roughness=.25, clearcoat=.5)
-    z = H - body_h
-    box('bezel', W, 24, body_h, 0, -34, z, 'powderblack', bevel=2)
-    box('lcd', W - 12, 1, body_h - 19, 0, -46, z + 13, 'screen', bevel=.5)
-    box('rear_cover', W - 92, body_d - 22, 278,
-        0, -22 + (body_d - 22) / 2, z + 22, 'plasticblack', bevel=11, segs=5)
-    for side in (-1, 1):
-        x = side * 270
-        box(f'foot_{side}', 23, D, 8, x, 0, 0, 'plasticblack', bevel=3)
-        tube(f'stand_front_{side}', [(x, -75, 7), (x - side * 16, -27, z + 5)], 7, 'powderblack')
-        tube(f'stand_rear_{side}', [(x, 73, 7), (x - side * 16, -27, z + 5)], 7, 'powderblack')
-    finish('HISENSE_32A4R', (W, D, H), 'hisense-32a4r-tv-black')
+    W, D, H = 470, 350, 285  # SPEC MJ-SER18A instructions
+    # PHOTO white painted case, dark window, push buttons and rectangular release.
+    material('painted_white', color=(.85, .84, .80), roughness=.34)
+    material('dark_window', color=(.026, .027, .028), roughness=.22, clearcoat=.6)
+    box('steel_case', W, D - 30, H - 12, 0, 15, 12, 'painted_white', bevel=5, segs=4)
+    box('door', 337, 26, H - 17, -64, -D / 2 + 13, 14, 'painted_white', bevel=4, segs=4)
+    box('window', 298, 2, 195, -64, -D / 2 + 1, 55, 'dark_window', bevel=.7)
+    box('control_panel', 124, 25, H - 17, 172, -D / 2 + 12.5, 14, 'painted_white', bevel=4)
+    box('display', 76, 1, 25, 172, -D / 2 + .5, 227, 'dark_window', bevel=.4)
+    for row in range(4):
+        for side in (-1, 1):
+            box(f'button_{row}_{side}', 37, 2, 14, 172 + side * 22,
+                -D / 2 + 1, 194 - 28 * row, 'foilwhite', bevel=.6)
+    box('door_release', 82, 2, 23, 172, -D / 2 + 1, 31, 'foilwhite', bevel=.7)
+    for x in (-186, 186):
+        for y in (-118, 121):
+            cyl(f'foot_{x}_{y}', 16, 13, x, y, 0, 'plasticblack')
+    finish('MUJI_MJ_SER18A', (W, D, H), 'muji-mj-ser18a-microwave-white')
 
 
 def lack_tv():
@@ -398,6 +338,98 @@ def nesna():
     finish('IKEA_NESNA', (W, D, H), 'ikea-nesna-bedside-bamboo')
 
 
+def karmsund():
+    reset()
+    W, D, H = 400, 450, 1670  # SPEC
+    # PHOTO three-sided frame support, mirror glass inset and ornamental scrolls.
+    material('mirror', color=(.83, .91, .94), roughness=.13, metallic=.91)
+    rail, frame_depth, frame_bottom, frame_top = 13, 20, 53, 1604
+    frame_y = -D / 2 + frame_depth / 2
+    for side in (-1, 1):
+        x = side * (W - rail) / 2
+        box(f'frame_{side}', rail, frame_depth, frame_top, x, frame_y, 0, 'powderblack', bevel=1)
+        tube(f'easel_{side}', [(x, frame_y + 16, 1005), (x, D / 2 - 7, 8)],
+             7, 'powderblack')
+        cyl(f'easel_foot_{side}', 7, 10, x, D / 2 - 7, 0, 'plasticblack')
+        tube(f'stay_{side}', [(x, frame_y + 10, 550), (x, 107, 550)], 4, 'powderblack')
+    box('frame_bottom', W - 2 * rail, frame_depth, rail, 0, frame_y, frame_bottom, 'powderblack')
+    box('frame_top', W - 2 * rail, frame_depth, rail, 0, frame_y, frame_top - rail, 'powderblack')
+    box('glass', W - 2 * rail, 4, frame_top - frame_bottom - 2 * rail,
+        0, frame_y - 4, frame_bottom + rail, 'mirror', bevel=.5)
+    for side in (-1, 1):
+        for index, cx in enumerate((39, 109, 162)):
+            points = []
+            for step in range(35):
+                angle = math.radians(200 + 330 * step / 34)
+                radius = (44 - 8 * index) * (1 - .78 * step / 34)
+                points.append((side * (cx + radius * math.cos(angle)), frame_y,
+                               1624 + radius * .67 * math.sin(angle)))
+            tube(f'scroll_{side}_{index}', points, 2.6, 'powderblack')
+    crown = [(x, frame_y, H - 3 - 42 * (x / 105) ** 2) for x in range(-105, 106, 7)]
+    tube('crown', crown, 3, 'powderblack')
+    finish('IKEA_KARMSUND', (W, D, H), 'ikea-karmsund-mirror-black')
+
+
+def hisense_tv():
+    reset()
+    W, D, H = 725, 183, 472  # SPEC 32A4R including stand
+    body_h, body_d = 429, 78  # SPEC without stand
+    # PHOTO screen bezel, faceted rear cover and two angled stand feet.
+    material('screen', color=(.016, .020, .025), roughness=.25, clearcoat=.5)
+    z = H - body_h
+    box('bezel', W, 24, body_h, 0, -34, z, 'powderblack', bevel=2)
+    box('lcd', W - 12, 1, body_h - 19, 0, -46, z + 13, 'screen', bevel=.5)
+    box('rear_cover', W - 92, body_d - 22, 278,
+        0, -22 + (body_d - 22) / 2, z + 22, 'plasticblack', bevel=11, segs=5)
+    for side in (-1, 1):
+        x = side * 270
+        box(f'foot_{side}', 23, D, 8, x, 0, 0, 'plasticblack', bevel=3)
+        tube(f'stand_front_{side}', [(x, -75, 7), (x - side * 16, -27, z + 5)], 7, 'powderblack')
+        tube(f'stand_rear_{side}', [(x, 73, 7), (x - side * 16, -27, z + 5)], 7, 'powderblack')
+    finish('HISENSE_32A4R', (W, D, H), 'hisense-32a4r-tv-black')
+
+
+def iris_fridge():
+    reset()
+    W, D, H = 478, 508, 850  # SPEC PRC-C092D-W
+    # PHOTO door proportions, recessed grips, cabinet seams and hinge caps.
+    material('fridge_white', color=(.86, .85, .81), roughness=.28, clearcoat=.25)
+    material('fridge_trim', color=(.49, .51, .51), roughness=.52)
+    door_d, divider = 46, 565
+    box('cabinet', W, D - door_d, H - 18, 0, door_d / 2, 18, 'fridge_white', bevel=11, segs=5)
+    for name, low, high in (('refrigerator', 20, divider - 2), ('freezer', divider + 2, H - 2)):
+        box(name, W - 3, door_d - 1, high - low, 0, -D / 2 + door_d / 2 - .5,
+            low, 'fridge_white', bevel=8, segs=5)
+    for name, z in (('lower_grip', divider - 22), ('upper_grip', divider + 6)):
+        box(name, 157, 2, 16, -118, -D / 2 + 1, z, 'fridge_trim', bevel=.9)
+    for x in (-181, 181):
+        for y in (-183, 184):
+            cyl(f'foot_{x}_{y}', 19, 20, x, y, 0, 'plasticblack')
+    finish('IRIS_PRC_C092D_W', (W, D, H), 'iris-prc-c092d-fridge-white')
+
+
+def iris_washer():
+    reset()
+    W, D, H = 500, 535, 845  # SPEC body excluding hoses
+    foot_height = 20  # SPEC manual outline drawing
+    # PHOTO top-loading lid, front control strip, panel divisions and body radii.
+    material('washer_white', color=(.85, .84, .82), roughness=.33)
+    material('washer_panel', color=(.94, .93, .90), roughness=.39)
+    box('body', W - 6, D - 6, H - foot_height - 45, 0, 0, foot_height,
+        'washer_white', bevel=19, segs=6)
+    box('top_rim', W, D, 43, 0, 0, H - 47, 'washer_panel', bevel=16, segs=5)
+    box('lid_gap', 442, 391, 3, 0, 27, H - 5, 'powderblack', bevel=1.4)
+    box('lid', 438, 387, 4, 0, 27, H - 4, 'washer_white', bevel=1.4)
+    box('lid_pull', 107, 17, 1, 0, -147, H - .5, 'powderblack', bevel=.4)
+    box('display', 82, 19, 1, 11, -209, H - 1, 'plasticblack', bevel=.45)
+    for x in (-181, -138, -93, 106, 155, 194):
+        cyl(f'control_{x}', 8.5, 3, x, -208, H - 4, 'washer_white')
+    for x in (-206, 206):
+        for y in (-213, 213):
+            cyl(f'foot_{x}_{y}', 24, foot_height + 1, x, y, 0, 'plasticblack')
+    finish('IRIS_ITW_50B01_W', (W, D, H), 'iris-itw-50b01-washer-white')
+
+
 def nitori_sofa():
     reset()
     W, D, H, seat_h, leg_h = 1320, 780, 780, 380, 120  # SPEC
@@ -427,16 +459,9 @@ def nitori_sofa():
 
 
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
-          'tarva': tarva,
-          'vevelstad': vevelstad,
-          'iris_fridge': iris_fridge,
-          'muji_microwave': muji_microwave,
-          'iris_washer': iris_washer,
-          'lisabo': lisabo,
-          'gunde': gunde,
-          'hisense_tv': hisense_tv,
-          'lack_tv': lack_tv,
-          'nesna': nesna,
-          'nitori_sofa': nitori_sofa}
+          'tarva': tarva, 'vevelstad': vevelstad, 'lisabo': lisabo, 'gunde': gunde,
+          'muji_microwave': muji_microwave, 'lack_tv': lack_tv, 'nesna': nesna,
+          'karmsund': karmsund, 'hisense_tv': hisense_tv, 'iris_fridge': iris_fridge,
+          'iris_washer': iris_washer, 'nitori_sofa': nitori_sofa}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
