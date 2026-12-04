@@ -43,7 +43,8 @@ def material(key, albedo=None, normal=None, rough_map=None, color=(.8, .8, .8), 
 
 # tile sizes (m) must match gen_textures.py
 TILE = {'pine': 1.0, 'beech': .6, 'beige': .08, 'mattress': .06, 'foilwhite': .3,
-        'bamboo': .6, 'green_fabric': .08, 'oak_medium': .8, 'oak_print': 1.0}
+        'bamboo': .6, 'green_fabric': .08, 'oak_medium': .8, 'oak_print': 1.0,
+        'whitewash': .8}
 
 def M(kind):
     if kind in MATS: return MATS[kind]
@@ -52,6 +53,7 @@ def M(kind):
     if kind == 'bamboo': return material('bamboo', 'bamboo_albedo', 'bamboo_normal', 'bamboo_rough', normal_strength=.35, clearcoat=.2)
     if kind == 'oak_medium': return material('oak_medium', 'oak_medium_albedo', 'oak_medium_normal', 'oak_medium_rough', normal_strength=.29, clearcoat=.23)
     if kind == 'oak_print': return material('oak_print', 'oak_print_albedo', 'oak_print_normal', 'oak_print_rough', normal_strength=.13)
+    if kind == 'whitewash': return material('whitewash', 'whitewash_albedo', roughness=.53)
     if kind == 'green_fabric': return material('green_fabric', 'green_fabric_albedo', 'green_fabric_normal', roughness=.88, sheen=.4)
     if kind == 'foilwhite': return material('foilwhite', 'foilwhite_albedo', 'foilwhite_normal', roughness=.38)
     if kind == 'beige': return material('beige', 'beige_albedo', 'beige_normal', roughness=.92, sheen=.45, normal_strength=.8)
