@@ -165,6 +165,11 @@ const REAL = [{
   name: 'LOWYA アメリ コンパクトデスク マーブルホワイト／ホワイト', cat: 'テーブル・チェア', unit: 1, w: 850, d: 450, h: 770, price: 16990, sleeps: 0,
   url: 'https://item.rakuten.co.jp/low-ya/vg-ameli/',
   info: '大理石柄のガラス天板。キーボード棚と引き出しは閉じた状態。税込価格はLOWYA公式の掲載値。',
+}, {
+  id: 'real-lowya-beglaita', file: 'models/lowya-beglaita-nightstand-shabby-natural.gltf.json', real: true,
+  name: 'LOWYA ベグライタ サイドテーブル シャビーナチュラル', cat: 'テーブル・チェア', unit: 1, w: 350, d: 350, h: 400, price: 6650, sleeps: 0,
+  url: 'https://item.rakuten.co.jp/low-ya/b2zjv/',
+  info: '可動棚と2口コンセント、背面配線収納。税込価格は確認時のLOWYA公式セール価格。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 

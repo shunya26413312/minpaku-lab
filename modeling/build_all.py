@@ -687,6 +687,26 @@ def lowya_ameli():
     finish('LOWYA_AMELI', (W, D, H), 'lowya-ameli-desk-marble-white')
 
 
+def lowya_beglaita():
+    reset()
+    W, D, H = 350, 350, 400  # SPEC shabby natural
+    # PHOTO flush front door, recessed plinth and open cable storage at the back.
+    wood, board, base = 'oak_print', 16, 31
+    box('plinth', W - 26, D - 25, base, 0, 2, 0, 'powderblack', bevel=.8)
+    box('top', W, D, board, 0, 0, H - board, wood, grain='x')
+    box('bottom', W - 3, D - 4, board, 0, 0, base, wood, grain='x')
+    for side in (-1, 1):
+        box(f'panel_{side}', board, D - 18, H - base - board,
+            side * (W - board) / 2, 4, base, wood, grain='z')
+    box('door', W - 3, 15, H - base - board - 4,
+        0, -D / 2 + 8, base + 2, wood, bevel=.7, grain='z')
+    box('adjustable_shelf', W - 2 * board, 223, board, 0, -39, 188, wood, grain='x')
+    box('cable_compartment_partition', W - 2 * board, board, H - base - 2 * board,
+        0, 61, base + board, wood, grain='z')
+    box('power_strip', 87, 30, 4, 0, 116, base + board, 'plasticblack', bevel=1.4)
+    finish('LOWYA_BEGLAITA', (W, D, H), 'lowya-beglaita-nightstand-shabby-natural')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva, 'vevelstad': vevelstad, 'lisabo': lisabo, 'gunde': gunde,
           'muji_microwave': muji_microwave, 'lack_tv': lack_tv, 'nesna': nesna,
@@ -698,6 +718,7 @@ BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair
           'nitori_calabo': nitori_calabo,
           'nitori_stain_rack': nitori_stain_rack,
           'nitori_nnv_desk': nitori_nnv_desk,
-          'lowya_ameli': lowya_ameli}
+          'lowya_ameli': lowya_ameli,
+          'lowya_beglaita': lowya_beglaita}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
