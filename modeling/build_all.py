@@ -309,12 +309,47 @@ def lisabo():
     finish('IKEA_LISABO', (W, D, H), 'ikea-lisabo-round-black')
 
 
+def gunde():
+    reset()
+    W, D, H, SW, SD, SH = 410, 450, 780, 370, 340, 450  # SPEC
+    # PHOTO open-frame pose, plastic plugs, profiled seat and backrest grip.
+    radius, foot_h = 9, 21
+    material('galvanized', color=(.44, .45, .46), roughness=.38, metallic=.76)
+    for side in (-1, 1):
+        x = side * (W / 2 - radius)
+        tube(f'outer_{side}', [(x, -D / 2 + radius, foot_h),
+                               (x, 61, SH - 26), (x, 118, 687)], radius, 'galvanized')
+        inner_x = x - side * 21
+        tube(f'inner_{side}', [(inner_x, D / 2 - radius, foot_h),
+                               (inner_x, 52, 355), (inner_x, -120, SH - 20)],
+             radius, 'galvanized')
+        for name, xx, yy in (('front', x, -D / 2 + radius),
+                             ('rear', inner_x, D / 2 - radius)):
+            cyl(f'{name}_plug_{side}', radius, foot_h + 3, xx, yy, 0, 'plasticblack')
+        cyl(f'pivot_{side}', 5, 5, x, 64, 412, 'plasticblack', axis='x')
+    box('seat', SW, SD, 24, 0, -31, SH - 24, 'plasticblack', bevel=11, segs=5)
+    back = box('backrest', 397, 25, 128, 0, 124, H - 128, 'plasticblack', bevel=12, segs=5)
+    grip = box('grip_cutout', 110, 40, 27, 0, 124, 728, 'plasticblack', bevel=7, segs=5)
+    hole = back.modifiers.new('Carry grip', 'BOOLEAN')
+    hole.operation = 'DIFFERENCE'
+    hole.object = grip
+    bpy.context.view_layer.objects.active = back
+    bpy.ops.object.modifier_apply(modifier=hole.name)
+    bpy.data.objects.remove(grip, do_unlink=True)
+    tube('front_crossbar', [(-196, -216, 21), (-175, -206, 10),
+                            (175, -206, 10), (196, -216, 21)], radius, 'galvanized')
+    tube('rear_crossbar', [(-175, 216, 21), (-156, 206, 12),
+                           (156, 206, 12), (175, 216, 21)], radius, 'galvanized')
+    finish('IKEA_GUNDE', (W, D, H), 'ikea-gunde-folding-black')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva,
           'vevelstad': vevelstad,
           'iris_fridge': iris_fridge,
           'muji_microwave': muji_microwave,
           'iris_washer': iris_washer,
-          'lisabo': lisabo}
+          'lisabo': lisabo,
+          'gunde': gunde}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()

@@ -95,6 +95,11 @@ const REAL = [{
   name: 'IKEA LISABO 円形ダイニングテーブル ブラック／アッシュ材突き板', cat: 'テーブル・チェア', unit: 1, w: 1050, d: 1050, h: 740, price: 24990, sleeps: 0,
   url: 'https://www.ikea.com/jp/ja/p/lisabo-table-black-ash-veneer-80416496/',
   info: '直径105cm。アッシュ材突き板の天板とバーチ無垢材の脚。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
+}, {
+  id: 'real-gunde', file: 'models/ikea-gunde-folding-black.gltf.json', real: true,
+  name: 'IKEA GUNDE 折りたたみチェア ブラック', cat: 'テーブル・チェア', unit: 1, w: 410, d: 450, h: 780, price: 2500, sleeps: 0,
+  url: 'https://www.ikea.com/jp/ja/p/gunde-folding-chair-black-80217798/',
+  info: '亜鉛メッキスチールとポリプロピレン。座面高45cm。展開時の寸法。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 
