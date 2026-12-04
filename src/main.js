@@ -155,6 +155,11 @@ const REAL = [{
   name: 'ニトリ N ステイン 1880 ハンガーラック ブラウン', cat: '収納', unit: 1, w: 796, d: 500, h: 1800, price: 17990, sleeps: 0,
   url: 'https://item.rakuten.co.jp/nitori/8800470/',
   info: 'スチールフレームとプリント紙化粧繊維板。税込価格はニトリYahoo!店の掲載値。',
+}, {
+  id: 'real-nitori-nnv-desk', file: 'models/nitori-nnv001-desk-medium-brown.gltf.json', real: true,
+  name: 'ニトリ NNV001 100 MBR デスク', cat: 'テーブル・チェア', unit: 1, w: 1000, d: 450, h: 720, price: 19990, sleeps: 0,
+  url: 'https://item.rakuten.co.jp/nitori/2110700089965s/',
+  info: 'オーク突板の天板とスチール脚。税込価格はニトリネット掲載値。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 
