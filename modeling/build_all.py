@@ -217,8 +217,28 @@ def vevelstad():
     finish('IKEA_VEVELSTAD', (W, D, H), 'ikea-vevelstad-bed-white')
 
 
+def iris_fridge():
+    reset()
+    W, D, H = 478, 508, 850  # SPEC PRC-C092D-W
+    # PHOTO door proportions, recessed grips, cabinet seams and hinge caps.
+    material('fridge_white', color=(.86, .85, .81), roughness=.28, clearcoat=.25)
+    material('fridge_trim', color=(.49, .51, .51), roughness=.52)
+    door_d, divider = 46, 565
+    box('cabinet', W, D - door_d, H - 18, 0, door_d / 2, 18, 'fridge_white', bevel=11, segs=5)
+    for name, low, high in (('refrigerator', 20, divider - 2), ('freezer', divider + 2, H - 2)):
+        box(name, W - 3, door_d - 1, high - low, 0, -D / 2 + door_d / 2 - .5,
+            low, 'fridge_white', bevel=8, segs=5)
+    for name, z in (('lower_grip', divider - 22), ('upper_grip', divider + 6)):
+        box(name, 157, 2, 16, -118, -D / 2 + 1, z, 'fridge_trim', bevel=.9)
+    for x in (-181, 181):
+        for y in (-183, 184):
+            cyl(f'foot_{x}_{y}', 19, 20, x, y, 0, 'plasticblack')
+    finish('IRIS_PRC_C092D_W', (W, D, H), 'iris-prc-c092d-fridge-white')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva,
-          'vevelstad': vevelstad}
+          'vevelstad': vevelstad,
+          'iris_fridge': iris_fridge}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()

@@ -75,6 +75,11 @@ const REAL = [{
   name: 'IKEA VEVELSTAD シングルベッドフレーム ホワイト', cat: 'ベッド・寝具', unit: 1, w: 960, d: 2070, h: 270, price: 9990, sleeps: 1,
   url: 'https://www.ikea.com/jp/ja/p/vevelstad-bed-frame-white-20518271/',
   info: '粉体塗装スチールと積層合板のすのこ。マットレス90×200cmは別売。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
+}, {
+  id: 'real-iris-fridge', file: 'models/iris-prc-c092d-fridge-white.gltf.json', real: true,
+  name: 'アイリスプラザ PRC-C092D-W 2ドア冷蔵庫 87L ホワイト', cat: '家電', unit: 1, w: 478, d: 508, h: 850, price: 18800, sleeps: 0,
+  url: 'https://www.irisplaza.co.jp/index.php?KB=SHOSAI&SID=7289378&target=shohin',
+  info: '耐熱トップ付き。設置時は放熱スペースを別途確保してください。価格は2026年12月4日時点のアイリスプラザ公式サイトの税込価格。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 
