@@ -2,7 +2,9 @@ import bpy, sys, math, os
 from mathutils import Vector
 
 names = sys.argv[1:]
-os.makedirs('renders', exist_ok=True)
+HERE = os.path.dirname(os.path.abspath(__file__))
+RENDERS = os.path.join(HERE, 'renders')
+os.makedirs(RENDERS, exist_ok=True)
 PAPER = os.environ.get('PAPER')
 for slug in names:
     if slug.endswith('.glb'):
@@ -15,7 +17,7 @@ for slug in names:
         if len(ms) > 1: bpy.ops.object.join()
         slug = os.path.basename(slug)[:-4]
     else:
-        bpy.ops.wm.open_mainfile(filepath=f'blend/{slug}.blend')
+        bpy.ops.wm.open_mainfile(filepath=os.path.join(HERE, 'blend', f'{slug}.blend'))
     sc = bpy.context.scene
     o = [x for x in sc.objects if x.type == 'MESH'][0]
     bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
@@ -43,6 +45,6 @@ for slug in names:
     sc.render.engine = 'CYCLES'; sc.cycles.samples = 48; sc.cycles.use_denoising = True
     sc.render.resolution_x = sc.render.resolution_y = 700
     sc.view_settings.view_transform = 'AgX'
-    sc.render.filepath = f'renders/{"ed-" if PAPER else ""}{slug}.png'
+    sc.render.filepath = os.path.join(RENDERS, f'{"ed-" if PAPER else ""}{slug}.png')
     bpy.ops.render.render(write_still=True)
     print('RENDERED', slug)

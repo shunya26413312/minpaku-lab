@@ -1,4 +1,4 @@
-"""Build the five product models. Blender axes: X = width, -Y = front, Z = up (mm in the helpers).
+"""Build the product models. Blender axes: X = width, -Y = front, Z = up (mm in the helpers).
 
 Run: python3 build_all.py [name ...]
 Dimensions marked SPEC come from the retailer's product page; PHOTO marks a part size
@@ -151,6 +151,51 @@ def chair():
     finish('NITORI_C57', (W, D, H), 'nitori-c57-chair-beech-beige', tol=4)
 
 
-BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair}
+def tarva():
+    reset()
+    W, D, H, foot, clearance = 1480, 2090, 920, 320, 200  # SPEC
+    opening_w, opening_d = 1400, 2000  # SPEC mattress size
+    post_w, post_d, rail_t = 40, 45, 25  # PHOTO
+    material('galvanized', color=(.45, .46, .47), roughness=.45, metallic=.75)
+    for end, height in ((-1, foot), (1, H)):
+        y = end * (opening_d / 2 + post_d / 2)
+        for side in (-1, 1):
+            box(f'post_{end}_{side}', post_w, post_d, height,
+                side * (opening_w + post_w) / 2, y, 0, 'pine', grain='z')
+        box(f'end_rail_{end}', opening_w, rail_t, foot - clearance,
+            0, y, clearance, 'pine', grain='x')
+        if end == 1:
+            # PHOTO four horizontal slats on a central upright.
+            box('head_centre', 40, 24, 360, 0, y + 3, 555, 'pine', grain='z')
+            for i in range(4):
+                box(f'head_slat_{i}', opening_w, 20, 47, 0, y - 15,
+                    H - 51 - 96 * i, 'pine', grain='x')
+    for side in (-1, 1):
+        box(f'side_{side}', rail_t, opening_d, foot - clearance,
+            side * (W - rail_t) / 2, 0, clearance, 'pine', grain='y')
+        box(f'ledge_{side}', 27, opening_d, 22,
+            side * (W / 2 - rail_t - 13.5), 0, 245, 'pine', grain='y')
+        # PHOTO two banks of bowed veneer slats with retaining tapes.
+        for i in range(17):
+            slat = box(f'slat_{side}_{i}', opening_w / 2, 54, 8,
+                       side * opening_w / 4, (i - 8) * 117, 267, 'beech', bevel=0, grain='x')
+            bpy.ops.object.select_all(action='DESELECT')
+            slat.select_set(True)
+            bpy.context.view_layer.objects.active = slat
+            bpy.ops.object.mode_set(mode='EDIT')
+            bpy.ops.mesh.select_all(action='SELECT')
+            bpy.ops.mesh.subdivide(number_cuts=4)
+            bpy.ops.object.mode_set(mode='OBJECT')
+            for vertex in slat.data.vertices:
+                u = (vertex.co.x / MM - side * opening_w / 4) / (opening_w / 4)
+                vertex.co.z += 12 * max(0, 1 - u * u) * MM
+        for x in (170, 530):
+            box(f'tape_{side}_{x}', 18, 1926, 1.5, side * x, 0, 283, 'beige', bevel=0)
+    box('midbeam', 58, opening_d, 43, 0, 0, 224, 'galvanized', bevel=2)
+    finish('IKEA_TARVA', (W, D, H), 'ikea-tarva-bed-pine')
+
+
+BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
+          'tarva': tarva}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()

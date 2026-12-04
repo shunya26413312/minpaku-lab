@@ -65,6 +65,11 @@ const REAL = [{
   name: 'ニトリ ダイニングチェア NコレクションC-57 NA/DR-BE', cat: 'テーブル・チェア', unit: 1, w: 469, d: 532, h: 802, price: 10000, sleeps: 0,
   url: 'https://www.nitori-net.jp/ec/product/4008355s',
   info: 'ビーチ無垢材＋ベージュ張地、座面高45.7cm。価格は商品一覧の表示（10,000〜12,500円）の下限を仮置き。購入前に商品ページで確認してください。',
+}, {
+  id: 'real-tarva', file: 'models/ikea-tarva-bed-pine.gltf.json', real: true,
+  name: 'IKEA TARVA ダブルベッドフレーム パイン材／ルーローイ', cat: 'ベッド・寝具', unit: 1, w: 1480, d: 2090, h: 920, price: 26990, sleeps: 2,
+  url: 'https://www.ikea.com/jp/ja/p/tarva-bed-frame-pine-luroey-s79198512/',
+  info: '無塗装パイン無垢材と積層合板のすのこ。マットレス140×200cmは別売。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 
