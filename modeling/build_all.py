@@ -195,7 +195,30 @@ def tarva():
     finish('IKEA_TARVA', (W, D, H), 'ikea-tarva-bed-pine')
 
 
+def vevelstad():
+    reset()
+    W, D, H, clearance = 960, 2070, 270, 200  # SPEC
+    mattress_w, mattress_d = 900, 2000  # SPEC
+    # PHOTO square powder-coated rails, exposed bolts, and slat spacing.
+    material('powderwhite', color=(.83, .82, .79), roughness=.42)
+    for end in (-1, 1):
+        y = end * (D - 35) / 2
+        box(f'end_{end}', W, 35, 35, 0, y, H - 35, 'powderwhite', bevel=2)
+        for side in (-1, 1):
+            x = side * (W - 32) / 2
+            box(f'foot_{end}_{side}', 32, 31, H - 35, x, y, 0, 'powderwhite', bevel=2)
+            cyl(f'bolt_{end}_{side}', 4, 1, x, end * (D / 2 - 1), H - 17, 'powderblack', axis='y')
+    for side in (-1, 1):
+        box(f'side_{side}', 30, mattress_d, H - clearance,
+            side * (W - 30) / 2, 0, clearance, 'powderwhite', bevel=2)
+        box(f'ledge_{side}', 16, mattress_d, 15, side * 442, 0, 229, 'powderwhite', bevel=2)
+    for i in range(17):
+        box(f'slat_{i}', mattress_w, 54, 10, 0, (i - 8) * 118, 244, 'beech', grain='x')
+    finish('IKEA_VEVELSTAD', (W, D, H), 'ikea-vevelstad-bed-white')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
-          'tarva': tarva}
+          'tarva': tarva,
+          'vevelstad': vevelstad}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
