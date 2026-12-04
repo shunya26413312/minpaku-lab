@@ -621,6 +621,29 @@ def nitori_calabo():
     finish('NITORI_CALABO', (W, D, H), 'nitori-ncalabo-lc01-whitewash')
 
 
+def nitori_stain_rack():
+    reset()
+    W, D, H = 796, 500, 1800  # SPEC 1880 BR
+    # PHOTO square steel frame, tie rails, three wood-effect shelves and hanging pole.
+    rail = 22
+    for side in (-1, 1):
+        x = side * (W - rail) / 2
+        for end in (-1, 1):
+            y = end * (D - rail) / 2
+            box(f'upright_{side}_{end}', rail, rail, H, x, y, 0, 'powderblack', bevel=1)
+        for i, z in enumerate((45, 361, 675, 985, 1295, 1605, H - rail)):
+            box(f'tie_{side}_{i}', 15, D - rail, 12, x, 0, z, 'powderblack', bevel=.6)
+    for i, z in enumerate((74, 443, H - 28)):
+        box(f'shelf_{i}', W - 2 * rail, D - 12, 24, 0, 0, z, 'oak_medium', grain='x')
+        for end in (-1, 1):
+            box(f'crossbar_{i}_{end}', W - rail, 15, 17, 0, end * (D - rail) / 2,
+                z - 13, 'powderblack', bevel=.8)
+    box('lower_shelf_backrail', W - 2 * rail, 15, 120, 0, D / 2 - 24, 465,
+        'oak_medium', grain='x')
+    cyl('hanging_pole', 13, W - 35, 0, 0, H - 101, 'powderblack', axis='x')
+    finish('NITORI_STAIN', (W, D, H), 'nitori-n-stain-1880-hanger-brown')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva, 'vevelstad': vevelstad, 'lisabo': lisabo, 'gunde': gunde,
           'muji_microwave': muji_microwave, 'lack_tv': lack_tv, 'nesna': nesna,
@@ -629,6 +652,7 @@ BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair
           'lowya_suratobi': lowya_suratobi,
           'nitori_shine': nitori_shine,
           'nitori_ryuku': nitori_ryuku,
-          'nitori_calabo': nitori_calabo}
+          'nitori_calabo': nitori_calabo,
+          'nitori_stain_rack': nitori_stain_rack}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
