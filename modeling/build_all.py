@@ -663,6 +663,30 @@ def nitori_nnv_desk():
     finish('NITORI_NNV_DESK', (W, D, H), 'nitori-nnv001-desk-medium-brown')
 
 
+def lowya_ameli():
+    reset()
+    W, D, H = 850, 450, 770  # SPEC marble white/white
+    # PHOTO glass top, white frame, centered keyboard shelf and right drawer.
+    material('ameli_steel', color=(.90, .90, .89), roughness=.38)
+    leg, top = 21, 8
+    box('marbled_glass_top', W, D, top, 0, 0, H - top, 'marble_print', bevel=2, segs=5)
+    for x in (-1, 1):
+        for y in (-1, 1):
+            box(f'leg_{x}_{y}', leg, leg, H - top, x * (W / 2 - 17),
+                y * (D / 2 - 17), 0, 'ameli_steel', bevel=1)
+        box(f'side_apron_{x}', 19, D - 26, 100, x * (W / 2 - 18), 0,
+            H - top - 100, 'foilwhite', bevel=1)
+    box('rear_apron', W - 48, 17, 91, 0, D / 2 - 18, H - top - 91, 'foilwhite')
+    box('keyboard_tray', 532, 355, 16, -119, -19, 681, 'foilwhite', bevel=2)
+    box('keyboard_front', 530, 17, 40, -119, -193, 666, 'foilwhite', bevel=2)
+    box('drawer_front', 218, 17, 87, 275, -199, 665, 'foilwhite', bevel=1.2)
+    box('drawer_bottom', 218, 360, 14, 275, -11, 665, 'foilwhite', bevel=1)
+    cyl('drawer_knob', 11, 14, 275, -212, 712, 'ameli_steel', axis='y')
+    box('lower_rear_brace', W - 47, 15, 18, 0, D / 2 - 17, 185,
+        'ameli_steel', bevel=1)
+    finish('LOWYA_AMELI', (W, D, H), 'lowya-ameli-desk-marble-white')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva, 'vevelstad': vevelstad, 'lisabo': lisabo, 'gunde': gunde,
           'muji_microwave': muji_microwave, 'lack_tv': lack_tv, 'nesna': nesna,
@@ -673,6 +697,7 @@ BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair
           'nitori_ryuku': nitori_ryuku,
           'nitori_calabo': nitori_calabo,
           'nitori_stain_rack': nitori_stain_rack,
-          'nitori_nnv_desk': nitori_nnv_desk}
+          'nitori_nnv_desk': nitori_nnv_desk,
+          'lowya_ameli': lowya_ameli}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
