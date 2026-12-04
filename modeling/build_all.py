@@ -280,11 +280,41 @@ def iris_washer():
     finish('IRIS_ITW_50B01_W', (W, D, H), 'iris-itw-50b01-washer-white')
 
 
+def lisabo():
+    reset()
+    W, D, H = 1050, 1050, 740  # SPEC round tabletop
+    # PHOTO thin softened top and four outward-raked tapered legs.
+    top_t = 25
+    top = cyl('tabletop', W / 2, top_t, 0, 0, H - top_t, 'powderblack', verts=128)
+    bevel = top.modifiers.new('Soft edge', 'BEVEL')
+    bevel.width = 2 * MM
+    bevel.segments = 3
+    bpy.context.view_layer.objects.active = top
+    bpy.ops.object.modifier_apply(modifier=bevel.name)
+    for i in range(4):
+        angle = math.radians(45 + 90 * i)
+        dx, dy = math.cos(angle), math.sin(angle)
+        vertices = []
+        for radius, width, z in ((408, 27, 0), (332, 47, H - top_t + 1)):
+            for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                vertices.append(((dx * radius + (dx * x - dy * y) * width / 2) * MM,
+                                 (dy * radius + (dy * x + dx * y) * width / 2) * MM, z * MM))
+        mesh = bpy.data.meshes.new('tapered_leg')
+        mesh.from_pydata(vertices, [], [(3, 2, 1, 0), (4, 5, 6, 7),
+                                        (0, 1, 5, 4), (1, 2, 6, 5),
+                                        (2, 3, 7, 6), (3, 0, 4, 7)])
+        leg = bpy.data.objects.new(f'leg_{i}', mesh)
+        bpy.context.scene.collection.objects.link(leg)
+        mesh.materials.append(M('powderblack'))
+    finish('IKEA_LISABO', (W, D, H), 'ikea-lisabo-round-black')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva,
           'vevelstad': vevelstad,
           'iris_fridge': iris_fridge,
           'muji_microwave': muji_microwave,
-          'iris_washer': iris_washer}
+          'iris_washer': iris_washer,
+          'lisabo': lisabo}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
