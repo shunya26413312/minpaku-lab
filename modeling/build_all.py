@@ -236,9 +236,32 @@ def iris_fridge():
     finish('IRIS_PRC_C092D_W', (W, D, H), 'iris-prc-c092d-fridge-white')
 
 
+def muji_microwave():
+    reset()
+    W, D, H = 470, 350, 285  # SPEC MJ-SER18A instructions
+    # PHOTO white painted case, dark window, push buttons and rectangular release.
+    material('painted_white', color=(.85, .84, .80), roughness=.34)
+    material('dark_window', color=(.026, .027, .028), roughness=.22, clearcoat=.6)
+    box('steel_case', W, D - 30, H - 12, 0, 15, 12, 'painted_white', bevel=5, segs=4)
+    box('door', 337, 26, H - 17, -64, -D / 2 + 13, 14, 'painted_white', bevel=4, segs=4)
+    box('window', 298, 2, 195, -64, -D / 2 + 1, 55, 'dark_window', bevel=.7)
+    box('control_panel', 124, 25, H - 17, 172, -D / 2 + 12.5, 14, 'painted_white', bevel=4)
+    box('display', 76, 1, 25, 172, -D / 2 + .5, 227, 'dark_window', bevel=.4)
+    for row in range(4):
+        for side in (-1, 1):
+            box(f'button_{row}_{side}', 37, 2, 14, 172 + side * 22,
+                -D / 2 + 1, 194 - 28 * row, 'foilwhite', bevel=.6)
+    box('door_release', 82, 2, 23, 172, -D / 2 + 1, 31, 'foilwhite', bevel=.7)
+    for x in (-186, 186):
+        for y in (-118, 121):
+            cyl(f'foot_{x}_{y}', 16, 13, x, y, 0, 'plasticblack')
+    finish('MUJI_MJ_SER18A', (W, D, H), 'muji-mj-ser18a-microwave-white')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva,
           'vevelstad': vevelstad,
-          'iris_fridge': iris_fridge}
+          'iris_fridge': iris_fridge,
+          'muji_microwave': muji_microwave}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
