@@ -105,6 +105,11 @@ const REAL = [{
   name: 'ハイセンス 32A4R 32V型液晶テレビ', cat: '家電', unit: 1, w: 725, d: 183, h: 472, price: 25980, sleeps: 0,
   url: 'https://www.hisense.co.jp/tv/a4r/d5.php',
   info: 'スタンド込みの寸法。メーカーはオープン価格。費用はソフマップの展示品掲載価格（税込・送料別）を参考に計上。',
+}, {
+  id: 'real-lack-tv', file: 'models/ikea-lack-tv-bench-white.gltf.json', real: true,
+  name: 'IKEA LACK テレビ台 ホワイト 90×36', cat: '収納', unit: 1, w: 900, d: 360, h: 450, price: 2499, sleeps: 0,
+  url: 'https://www.ikea.com/jp/ja/p/lack-tv-bench-white-10625525/',
+  info: 'オープン棚付き。幅90cm、奥行36cm。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 
