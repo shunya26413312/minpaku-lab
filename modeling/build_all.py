@@ -740,6 +740,30 @@ def lowya_quoming():
     finish('LOWYA_QUOMING', (W, D, H), 'lowya-quoming-shelf-white-gold')
 
 
+def lowya_domis():
+    reset()
+    W, D, H = 1000, 700, 700  # SPEC 100 cm desk only
+    # PHOTO full slab sides, cable shelf and modesty panel underneath.
+    wood, panel, top = 'oak_print', 27, 27
+    for side in (-1, 1):
+        box(f'side_{side}', panel, D - 23, H - top, side * (W - panel) / 2,
+            11.5, 0, wood, bevel=1.2, grain='z')
+    top_mesh = box('worktop', W, D, top, 0, 0, H - top, wood, bevel=1.6, grain='x')
+    notch = box('cable_notch_tool', 160, 44, top + 4, 0, D / 2 - 3,
+                H - top - 2, 'powderblack', bevel=4)
+    cut = top_mesh.modifiers.new('Rear cable notch', 'BOOLEAN')
+    cut.operation, cut.object = 'DIFFERENCE', notch
+    bpy.context.view_layer.objects.active = top_mesh
+    bpy.ops.object.modifier_apply(modifier=cut.name)
+    bpy.data.objects.remove(notch, do_unlink=True)
+    box('modesty_panel', W - 2 * panel, 19, 238, 0, 280, 208, wood, grain='x')
+    box('cable_shelf', W - 2 * panel, 143, 18, 0, 277, 486, wood, grain='x')
+    box('cable_shelf_front', W - 2 * panel, 15, 35, 0, 213, 489, wood, grain='x')
+    box('back_strip', W - 2 * panel, 16, 102, 0, D / 2 - 13,
+        H - top - 102, wood, grain='x')
+    finish('LOWYA_DOMIS', (W, D, H), 'lowya-domis-desk-100-shabby-natural')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva, 'vevelstad': vevelstad, 'lisabo': lisabo, 'gunde': gunde,
           'muji_microwave': muji_microwave, 'lack_tv': lack_tv, 'nesna': nesna,
@@ -753,6 +777,7 @@ BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair
           'nitori_nnv_desk': nitori_nnv_desk,
           'lowya_ameli': lowya_ameli,
           'lowya_beglaita': lowya_beglaita,
-          'lowya_quoming': lowya_quoming}
+          'lowya_quoming': lowya_quoming,
+          'lowya_domis': lowya_domis}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
