@@ -145,6 +145,11 @@ const REAL = [{
   name: 'ニトリ リューク 木製スツール ダークブラウン', cat: 'テーブル・チェア', unit: 1, w: 440, d: 440, h: 450, price: 4990, sleeps: 0,
   url: 'https://item.rakuten.co.jp/nitori/8700354s/',
   info: '積層合板の脚とポリエステル張地。税込価格はニトリYahoo!店の掲載値。',
+}, {
+  id: 'real-nitori-ncalabo', file: 'models/nitori-ncalabo-lc01-whitewash.gltf.json', real: true,
+  name: 'ニトリ Nカラボ LC01 レギュラー3段 ホワイトウォッシュ', cat: '収納', unit: 1, w: 419, d: 298, h: 878, price: 2490, sleeps: 0,
+  url: 'https://item.rakuten.co.jp/nitori/8842174-/',
+  info: 'パーティクルボード製。レギュラー3段・ホワイトウォッシュ。税込価格はニトリYahoo!店の掲載値。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 

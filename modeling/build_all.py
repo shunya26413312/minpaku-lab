@@ -603,6 +603,24 @@ def nitori_ryuku():
     finish('NITORI_RYUKU', (W, D, H), 'nitori-ryuku-stool-dark-brown')
 
 
+def nitori_calabo():
+    reset()
+    W, D, H = 419, 298, 878  # SPEC 3-tier regular LC01
+    inner_w, inner_d, inner_h = 390, 280, 850  # SPEC clear interior before shelves
+    side = (W - inner_w) / 2
+    shelf = (H - inner_h) / 2
+    # PHOTO recessed back and evenly spaced shelf positions.
+    for sign in (-1, 1):
+        x = sign * (W - side) / 2
+        box(f'side_{sign}', side, D, H, x, 0, 0, 'whitewash', bevel=.7, grain='z')
+    for i, height in enumerate((0, 290, 574, H - shelf)):
+        box(f'shelf_{i}', inner_w, inner_d, shelf, 0, -D / 2 + inner_d / 2,
+            height, 'whitewash', bevel=.7, grain='x')
+    box('back', inner_w, 3, inner_h, 0, -D / 2 + inner_d + 1.5,
+        shelf, 'whitewash', bevel=.4, grain='z')
+    finish('NITORI_CALABO', (W, D, H), 'nitori-ncalabo-lc01-whitewash')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva, 'vevelstad': vevelstad, 'lisabo': lisabo, 'gunde': gunde,
           'muji_microwave': muji_microwave, 'lack_tv': lack_tv, 'nesna': nesna,
@@ -610,6 +628,7 @@ BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair
           'iris_washer': iris_washer, 'nitori_sofa': nitori_sofa, 'nitori_nnv001': nitori_nnv001,
           'lowya_suratobi': lowya_suratobi,
           'nitori_shine': nitori_shine,
-          'nitori_ryuku': nitori_ryuku}
+          'nitori_ryuku': nitori_ryuku,
+          'nitori_calabo': nitori_calabo}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
