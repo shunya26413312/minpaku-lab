@@ -134,6 +134,7 @@ wood('pine', 2048, 1000, srgb(229, 197, 146), srgb(201, 152, 92), 120, 14, 4, Fa
 wood('beech', 2048, 600, srgb(232, 205, 178), srgb(214, 178, 146), 260, 5, 0, True, .45, 23)
 wood('bamboo', 1024, 600, srgb(191, 147, 99), srgb(161, 113, 65), 300, 3, 0, False, .46, 29)
 fabric('beige', 1024, 80, 22, srgb(194, 180, 163), .09, .04, 31)
+fabric('green_fabric', 1024, 80, 22, srgb(147, 174, 167), .12, .05, 43)
 fabric('mattress', 1024, 60, 30, srgb(246, 246, 244), .01, .02, 37)
 foil('foilwhite', 512, 300, srgb(241, 240, 236), 41)
 print('textures ok:', sorted(os.listdir(OUT)))

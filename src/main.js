@@ -115,6 +115,11 @@ const REAL = [{
   name: 'IKEA NESNA サイドテーブル 竹 36×35', cat: 'テーブル・チェア', unit: 1, w: 360, d: 350, h: 450, price: 2499, sleeps: 0,
   url: 'https://www.ikea.com/jp/ja/p/nesna-bedside-table-bamboo-20247128/',
   info: '竹のフレームと強化ガラスの天板。下段棚付き。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
+}, {
+  id: 'real-nitori-sofa', file: 'models/nitori-n-pack4-sofa-green.gltf.json', real: true,
+  name: 'ニトリ Nパック4 2人掛け布張りソファ グリーン', cat: 'ソファ', unit: 1, w: 1320, d: 780, h: 780, price: 29990, sleeps: 0,
+  url: 'https://www.nitori-net.jp/ec/product/1140056s/',
+  info: 'ポリエステル張地、座面高約38cm。ニトリネットの掲載価格。掲載データでは在庫切れ。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 
