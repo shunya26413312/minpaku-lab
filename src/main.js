@@ -85,6 +85,11 @@ const REAL = [{
   name: '無印良品 MJ-SER18A 電子レンジ 18L', cat: '家電', unit: 1, w: 470, d: 350, h: 285, price: 14900, sleeps: 0,
   url: 'https://www.muji.com/jp/ja/store/cmdty/detail/4550182114379',
   info: 'フラット庫内の単機能電子レンジ。放熱に必要な空間は取扱説明書を参照。価格は2026年12月4日時点の無印良品公式サイトの税込価格。',
+}, {
+  id: 'real-iris-washer', file: 'models/iris-itw-50b01-washer-white.gltf.json', real: true,
+  name: 'アイリスオーヤマ OSH fit 5kg ITW-50B01-W ホワイト', cat: '家電', unit: 1, w: 500, d: 535, h: 845, price: 35800, sleeps: 0,
+  url: 'https://www.irisohyama.co.jp/products/electrical-appliances/large-appliances/washing-machine/top-load-washers-design/vertical-washing-machine-5/',
+  info: '鉄・PP樹脂。モデルはホースを除く本体。ホース込みは540×535×895mm。価格はコジマYahoo!店の掲載税込価格を参考に計上。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 

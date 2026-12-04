@@ -258,10 +258,33 @@ def muji_microwave():
     finish('MUJI_MJ_SER18A', (W, D, H), 'muji-mj-ser18a-microwave-white')
 
 
+def iris_washer():
+    reset()
+    W, D, H = 500, 535, 845  # SPEC body excluding hoses
+    foot_height = 20  # SPEC manual outline drawing
+    # PHOTO top-loading lid, front control strip, panel divisions and body radii.
+    material('washer_white', color=(.85, .84, .82), roughness=.33)
+    material('washer_panel', color=(.94, .93, .90), roughness=.39)
+    box('body', W - 6, D - 6, H - foot_height - 45, 0, 0, foot_height,
+        'washer_white', bevel=19, segs=6)
+    box('top_rim', W, D, 43, 0, 0, H - 47, 'washer_panel', bevel=16, segs=5)
+    box('lid_gap', 442, 391, 3, 0, 27, H - 5, 'powderblack', bevel=1.4)
+    box('lid', 438, 387, 4, 0, 27, H - 4, 'washer_white', bevel=1.4)
+    box('lid_pull', 107, 17, 1, 0, -147, H - .5, 'powderblack', bevel=.4)
+    box('display', 82, 19, 1, 11, -209, H - 1, 'plasticblack', bevel=.45)
+    for x in (-181, -138, -93, 106, 155, 194):
+        cyl(f'control_{x}', 8.5, 3, x, -208, H - 4, 'washer_white')
+    for x in (-206, 206):
+        for y in (-213, 213):
+            cyl(f'foot_{x}_{y}', 24, foot_height + 1, x, y, 0, 'plasticblack')
+    finish('IRIS_ITW_50B01_W', (W, D, H), 'iris-itw-50b01-washer-white')
+
+
 BUILDS = {'mydal': mydal, 'kallax': kallax, 'lack': lack, 'mulig': mulig, 'chair': chair,
           'tarva': tarva,
           'vevelstad': vevelstad,
           'iris_fridge': iris_fridge,
-          'muji_microwave': muji_microwave}
+          'muji_microwave': muji_microwave,
+          'iris_washer': iris_washer}
 for n in (sys.argv[1:] or BUILDS):
     BUILDS[n]()
