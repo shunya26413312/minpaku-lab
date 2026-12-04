@@ -1,5 +1,5 @@
 """Shared Blender helpers for real-product modelling (units: millimetres in, metres in Blender)."""
-import bpy, bmesh, math, os, json, base64, shutil, random
+import bpy, bmesh, math, os, json, base64, shutil, random, tempfile
 from mathutils import Vector, Matrix
 
 TEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tex')
@@ -45,6 +45,7 @@ def material(key, albedo=None, normal=None, rough_map=None, color=(.8, .8, .8), 
 TILE = {'pine': 1.0, 'beech': .6, 'beige': .08, 'mattress': .06, 'foilwhite': .3}
 
 def M(kind):
+    if kind in MATS: return MATS[kind]
     if kind == 'pine': return material('pine', 'pine_albedo', 'pine_normal', 'pine_rough', normal_strength=.5)
     if kind == 'beech': return material('beech', 'beech_albedo', 'beech_normal', 'beech_rough', normal_strength=.4, clearcoat=.25)
     if kind == 'foilwhite': return material('foilwhite', 'foilwhite_albedo', 'foilwhite_normal', roughness=.38)
@@ -152,9 +153,10 @@ def check(o, spec_mm, tol_mm=3.0):
     assert max(dev) <= tol_mm and abs(mn.z) < .5 * MM, f'dimension check failed: deviation {dev} mm'
     return size
 
-def export(o, slug, out_dir, tmp='/tmp/gltf_' + 'x'):
+def export(o, slug, out_dir):
     """glTF with geometry embedded as base64 (served as .json) + JPEG textures beside it."""
-    tmp = f'/tmp/gltf_{slug}'; shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
+    staging = tempfile.TemporaryDirectory(prefix=f'gltf_{slug}_')
+    tmp = staging.name
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True)
     bpy.ops.export_scene.gltf(filepath=f'{tmp}/{slug}.gltf', export_format='GLTF_SEPARATE', use_selection=True,
                               export_yup=True, export_image_format='JPEG', export_jpeg_quality=88, export_apply=True)
@@ -168,3 +170,4 @@ def export(o, slug, out_dir, tmp='/tmp/gltf_' + 'x'):
     json.dump(j, open(f'{out_dir}/{slug}.gltf.json', 'w'), separators=(',', ':'))
     bpy.ops.wm.save_as_mainfile(filepath=f'{out_dir}/../blend/{slug}.blend') if os.path.isdir(f'{out_dir}/../blend') else None
     print('EXPORTED', slug, sum(os.path.getsize(f'{out_dir}/{f}') for f in os.listdir(out_dir) if f.startswith(slug)) // 1024, 'KB')
+    staging.cleanup()
