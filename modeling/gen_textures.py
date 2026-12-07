@@ -130,9 +130,26 @@ def foil(name, S, tile_mm, base, seed):
 
 
 srgb = lambda *c: tuple(x / 255 for x in c)
+def marble_print():
+    size = 1024
+    noise = fbm(size, 71, [(4, .68), (12, .23), (39, .09)])
+    fine = fbm(size, 72, [(15, .55), (45, .31), (130, .14)])
+    y, x = np.indices((size, size)) / size
+    phase = 2 * np.pi * (y * 6 + x * 2 + noise * 2.5)
+    vein = np.exp(-((np.sin(phase) + .07) / .11) ** 2) * (.3 + fine * .7)
+    brightness = 1 - vein * .23 - (1 - noise) * .075
+    save_rgb('marble_print_albedo', brightness[..., None] * np.array(srgb(247, 247, 249)))
+
+
+marble_print()
 wood('pine', 2048, 1000, srgb(229, 197, 146), srgb(201, 152, 92), 120, 14, 4, False, .72, 11)
 wood('beech', 2048, 600, srgb(232, 205, 178), srgb(214, 178, 146), 260, 5, 0, True, .45, 23)
+wood('bamboo', 1024, 600, srgb(191, 147, 99), srgb(161, 113, 65), 300, 3, 0, False, .46, 29)
+wood('oak_medium', 1024, 800, srgb(150, 98, 63), srgb(112, 67, 39), 135, 8, 0, True, .48, 53)
+wood('oak_print', 1024, 1000, srgb(204, 164, 120), srgb(174, 130, 86), 132, 14, 2, True, .57, 59)
+wood('whitewash', 1024, 800, srgb(240, 234, 219), srgb(222, 213, 194), 154, 5, 0, False, .53, 61)
 fabric('beige', 1024, 80, 22, srgb(194, 180, 163), .09, .04, 31)
+fabric('green_fabric', 1024, 80, 22, srgb(147, 174, 167), .12, .05, 43)
 fabric('mattress', 1024, 60, 30, srgb(246, 246, 244), .01, .02, 37)
 foil('foilwhite', 512, 300, srgb(241, 240, 236), 41)
 print('textures ok:', sorted(os.listdir(OUT)))

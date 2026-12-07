@@ -65,6 +65,126 @@ const REAL = [{
   name: 'ニトリ ダイニングチェア NコレクションC-57 NA/DR-BE', cat: 'テーブル・チェア', unit: 1, w: 469, d: 532, h: 802, price: 10000, sleeps: 0,
   url: 'https://www.nitori-net.jp/ec/product/4008355s',
   info: 'ビーチ無垢材＋ベージュ張地、座面高45.7cm。価格は商品一覧の表示（10,000〜12,500円）の下限を仮置き。購入前に商品ページで確認してください。',
+}, {
+  id: 'real-tarva', file: 'models/ikea-tarva-bed-pine.gltf.json', real: true,
+  name: 'IKEA TARVA ダブルベッドフレーム パイン材／ルーローイ', cat: 'ベッド・寝具', unit: 1, w: 1480, d: 2090, h: 920, price: 26990, sleeps: 2,
+  url: 'https://www.ikea.com/jp/ja/p/tarva-bed-frame-pine-luroey-s79198512/',
+  info: '無塗装パイン無垢材と積層合板のすのこ。マットレス140×200cmは別売。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
+}, {
+  id: 'real-vevelstad', file: 'models/ikea-vevelstad-bed-white.gltf.json', real: true,
+  name: 'IKEA VEVELSTAD シングルベッドフレーム ホワイト', cat: 'ベッド・寝具', unit: 1, w: 960, d: 2070, h: 270, price: 9990, sleeps: 1,
+  url: 'https://www.ikea.com/jp/ja/p/vevelstad-bed-frame-white-20518271/',
+  info: '粉体塗装スチールと積層合板のすのこ。マットレス90×200cmは別売。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
+}, {
+  id: 'real-iris-fridge', file: 'models/iris-prc-c092d-fridge-white.gltf.json', real: true,
+  name: 'アイリスプラザ PRC-C092D-W 2ドア冷蔵庫 87L ホワイト', cat: '家電', unit: 1, w: 478, d: 508, h: 850, price: 18800, sleeps: 0,
+  url: 'https://www.irisplaza.co.jp/index.php?KB=SHOSAI&SID=7289378&target=shohin',
+  info: '耐熱トップ付き。設置時は放熱スペースを別途確保してください。価格は2026年12月4日時点のアイリスプラザ公式サイトの税込価格。',
+}, {
+  id: 'real-muji-microwave', file: 'models/muji-mj-ser18a-microwave-white.gltf.json', real: true,
+  name: '無印良品 MJ-SER18A 電子レンジ 18L', cat: '家電', unit: 1, w: 470, d: 350, h: 285, price: 14900, sleeps: 0,
+  url: 'https://www.muji.com/jp/ja/store/cmdty/detail/4550182114379',
+  info: 'フラット庫内の単機能電子レンジ。放熱に必要な空間は取扱説明書を参照。価格は2026年12月4日時点の無印良品公式サイトの税込価格。',
+}, {
+  id: 'real-iris-washer', file: 'models/iris-itw-50b01-washer-white.gltf.json', real: true,
+  name: 'アイリスオーヤマ OSH fit 5kg ITW-50B01-W ホワイト', cat: '家電', unit: 1, w: 500, d: 535, h: 845, price: 35800, sleeps: 0,
+  url: 'https://www.irisohyama.co.jp/products/electrical-appliances/large-appliances/washing-machine/top-load-washers-design/vertical-washing-machine-5/',
+  info: '鉄・PP樹脂。モデルはホースを除く本体。ホース込みは540×535×895mm。価格はコジマYahoo!店の掲載税込価格を参考に計上。',
+}, {
+  id: 'real-lisabo', file: 'models/ikea-lisabo-round-black.gltf.json', real: true,
+  name: 'IKEA LISABO 円形ダイニングテーブル ブラック／アッシュ材突き板', cat: 'テーブル・チェア', unit: 1, w: 1050, d: 1050, h: 740, price: 24990, sleeps: 0,
+  url: 'https://www.ikea.com/jp/ja/p/lisabo-table-black-ash-veneer-80416496/',
+  info: '直径105cm。アッシュ材突き板の天板とバーチ無垢材の脚。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
+}, {
+  id: 'real-gunde', file: 'models/ikea-gunde-folding-black.gltf.json', real: true,
+  name: 'IKEA GUNDE 折りたたみチェア ブラック', cat: 'テーブル・チェア', unit: 1, w: 410, d: 450, h: 780, price: 2500, sleeps: 0,
+  url: 'https://www.ikea.com/jp/ja/p/gunde-folding-chair-black-80217798/',
+  info: '亜鉛メッキスチールとポリプロピレン。座面高45cm。展開時の寸法。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
+}, {
+  id: 'real-hisense-tv', file: 'models/hisense-32a4r-tv-black.gltf.json', real: true,
+  name: 'ハイセンス 32A4R 32V型液晶テレビ', cat: '家電', unit: 1, w: 725, d: 183, h: 472, price: 25980, sleeps: 0,
+  url: 'https://www.hisense.co.jp/tv/a4r/d5.php',
+  info: 'スタンド込みの寸法。メーカーはオープン価格。費用はソフマップの展示品掲載価格（税込・送料別）を参考に計上。',
+}, {
+  id: 'real-lack-tv', file: 'models/ikea-lack-tv-bench-white.gltf.json', real: true,
+  name: 'IKEA LACK テレビ台 ホワイト 90×36', cat: '収納', unit: 1, w: 900, d: 360, h: 450, price: 2499, sleeps: 0,
+  url: 'https://www.ikea.com/jp/ja/p/lack-tv-bench-white-10625525/',
+  info: 'オープン棚付き。幅90cm、奥行36cm。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
+}, {
+  id: 'real-nesna', file: 'models/ikea-nesna-bedside-bamboo.gltf.json', real: true,
+  name: 'IKEA NESNA サイドテーブル 竹 36×35', cat: 'テーブル・チェア', unit: 1, w: 360, d: 350, h: 450, price: 2499, sleeps: 0,
+  url: 'https://www.ikea.com/jp/ja/p/nesna-bedside-table-bamboo-20247128/',
+  info: '竹のフレームと強化ガラスの天板。下段棚付き。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
+}, {
+  id: 'real-nitori-sofa', file: 'models/nitori-n-pack4-sofa-green.gltf.json', real: true,
+  name: 'ニトリ Nパック4 2人掛け布張りソファ グリーン', cat: 'ソファ', unit: 1, w: 1320, d: 780, h: 780, price: 29990, sleeps: 0,
+  url: 'https://www.nitori-net.jp/ec/product/1140056s/',
+  info: 'ポリエステル張地、座面高約38cm。ニトリネットの掲載価格。掲載データでは在庫切れ。',
+}, {
+  id: 'real-karmsund', file: 'models/ikea-karmsund-mirror-black.gltf.json', real: true,
+  name: 'IKEA KARMSUND スタンドミラー ブラック', cat: 'インテリア', unit: 1, w: 400, d: 450, h: 1670, price: 9990, sleeps: 0,
+  url: 'https://www.ikea.com/jp/ja/p/karmsund-standing-mirror-black-60294981/',
+  info: 'スチールフレームとガラス。自立スタンドを開いた状態。価格は2026年12月4日時点のIKEA公式サイトの税込価格。',
+}, {
+  id: 'real-nitori-nnv001', file: 'models/nitori-nnv001-side-table-medium-brown.gltf.json', real: true,
+  name: 'ニトリ NNV001 45 MBR サイドテーブル', cat: 'テーブル・チェア', unit: 1, w: 450, d: 330, h: 520, price: 9990, sleeps: 0,
+  url: 'https://item.rakuten.co.jp/nitori/2110300108028s/',
+  info: 'ミドルブラウンのオーク突板天板にブラックのスチール脚。価格は2026年12月5日時点のニトリ公式サイトの税込価格。',
+}, {
+  id: 'real-lowya-suratobi', file: 'models/lowya-suratobi-single-shabby-natural.gltf.json', real: true,
+  name: 'LOWYA スラトビ 収納付きシングルベッド シャビーナチュラル', cat: 'ベッド・寝具', unit: 1, w: 1200, d: 2180, h: 788, price: 34990, sleeps: 1,
+  url: 'https://item.rakuten.co.jp/low-ya/f41fh/',
+  info: 'プリント紙化粧繊維板。スライド扉と2口コンセント付きの宮棚。マットレス97×195cm以内（別売）。価格は2026年12月5日時点のLOWYA公式サイトのフレーム単品の税込価格。',
+}, {
+  id: 'real-nitori-shine', file: 'models/nitori-shine-7550-folding-table-white.gltf.json', real: true,
+  name: 'ニトリ シャイン 7550 折りたたみテーブル ホワイト', cat: 'テーブル・チェア', unit: 1, w: 750, d: 500, h: 315, price: 3990, sleeps: 0,
+  url: 'https://item.rakuten.co.jp/nitori/8760844s/',
+  info: 'MDF天板とスチール脚。展開時。税込価格はニトリYahoo!店の掲載値。',
+}, {
+  id: 'real-nitori-ryuku', file: 'models/nitori-ryuku-stool-dark-brown.gltf.json', real: true,
+  name: 'ニトリ リューク 木製スツール ダークブラウン', cat: 'テーブル・チェア', unit: 1, w: 440, d: 440, h: 450, price: 4990, sleeps: 0,
+  url: 'https://item.rakuten.co.jp/nitori/8700354s/',
+  info: '積層合板の脚とポリエステル張地。税込価格はニトリYahoo!店の掲載値。',
+}, {
+  id: 'real-nitori-ncalabo', file: 'models/nitori-ncalabo-lc01-whitewash.gltf.json', real: true,
+  name: 'ニトリ Nカラボ LC01 レギュラー3段 ホワイトウォッシュ', cat: '収納', unit: 1, w: 419, d: 298, h: 878, price: 2490, sleeps: 0,
+  url: 'https://item.rakuten.co.jp/nitori/8842174-/',
+  info: 'パーティクルボード製。レギュラー3段・ホワイトウォッシュ。税込価格はニトリYahoo!店の掲載値。',
+}, {
+  id: 'real-nitori-n-stain', file: 'models/nitori-n-stain-1880-hanger-brown.gltf.json', real: true,
+  name: 'ニトリ N ステイン 1880 ハンガーラック ブラウン', cat: '収納', unit: 1, w: 796, d: 500, h: 1800, price: 17990, sleeps: 0,
+  url: 'https://item.rakuten.co.jp/nitori/8800470/',
+  info: 'スチールフレームとプリント紙化粧繊維板。税込価格はニトリYahoo!店の掲載値。',
+}, {
+  id: 'real-nitori-nnv-desk', file: 'models/nitori-nnv001-desk-medium-brown.gltf.json', real: true,
+  name: 'ニトリ NNV001 100 MBR デスク', cat: 'テーブル・チェア', unit: 1, w: 1000, d: 450, h: 720, price: 19990, sleeps: 0,
+  url: 'https://item.rakuten.co.jp/nitori/2110700089965s/',
+  info: 'オーク突板の天板とスチール脚。税込価格はニトリネット掲載値。',
+}, {
+  id: 'real-lowya-ameli', file: 'models/lowya-ameli-desk-marble-white.gltf.json', real: true,
+  name: 'LOWYA アメリ コンパクトデスク マーブルホワイト／ホワイト', cat: 'テーブル・チェア', unit: 1, w: 850, d: 450, h: 770, price: 16990, sleeps: 0,
+  url: 'https://item.rakuten.co.jp/low-ya/vg-ameli/',
+  info: '大理石柄のガラス天板。キーボード棚と引き出しは閉じた状態。税込価格はLOWYA公式の掲載値。',
+}, {
+  id: 'real-lowya-beglaita', file: 'models/lowya-beglaita-nightstand-shabby-natural.gltf.json', real: true,
+  name: 'LOWYA ベグライタ サイドテーブル シャビーナチュラル', cat: 'テーブル・チェア', unit: 1, w: 350, d: 350, h: 400, price: 6650, sleeps: 0,
+  url: 'https://item.rakuten.co.jp/low-ya/b2zjv/',
+  info: '可動棚と2口コンセント、背面配線収納。税込価格は確認時のLOWYA公式セール価格。',
+}, {
+  id: 'real-lowya-quoming', file: 'models/lowya-quoming-shelf-white-gold.gltf.json', real: true,
+  name: 'LOWYA クオミング オープンシェルフ 3段 ホワイト×ゴールド', cat: '収納', unit: 1, w: 900, d: 320, h: 900, price: 10990, sleeps: 0,
+  url: 'https://item.rakuten.co.jp/low-ya/hz69c/',
+  info: 'ゴールド色のフレームに3枚の白い棚板。税込価格はLOWYA公式の掲載値。公式サイトは販売開始のお知らせ受付中。',
+}, {
+  id: 'real-lowya-domis', file: 'models/lowya-domis-desk-100-shabby-natural.gltf.json', real: true,
+  name: 'LOWYA ドミス ワークデスク 幅100 シャビーナチュラル', cat: 'テーブル・チェア', unit: 1, w: 1000, d: 700, h: 700, price: 13990, sleeps: 0,
+  url: 'https://item.rakuten.co.jp/low-ya/f802-g1024-100/',
+  info: '幅100cmのデスク単品。背面に電源タップ収納と配線スリット。税込価格はLOWYA公式の掲載値。',
+}, {
+  id: 'real-lowya-branch', file: 'models/lowya-branch-living-table-light-brown.gltf.json', real: true,
+  name: 'LOWYA ブランチ リビングテーブル ライトブラウン／ライトグレー', cat: 'テーブル・チェア', unit: 1, w: 1000, d: 450, h: 380, price: 14900, sleeps: 0,
+  url: 'https://item.rakuten.co.jp/low-ya/vg-newbranch/',
+  info: '天然木脚と引き出し2杯。引き出しを閉じた状態。税込価格はLOWYA公式の掲載値。',
 }];
 const realItem = (id, extra) => { const r = REAL.find(x => x.id === id); return { id: nid(), type: 'glb', asset: r.id, unit: 1, cat: r.cat, name: r.name, w: r.w, d: r.d, h: r.h, x: 0, z: 0, rot: 0, elev: 0, price: r.price, sleeps: r.sleeps, opt: {}, url: r.url, info: r.info, ...extra }; };
 
